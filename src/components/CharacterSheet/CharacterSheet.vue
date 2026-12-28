@@ -7,6 +7,7 @@ import { ROUTES } from '@/router'
 import type { FateModuleComponent } from '@/modules/utils/types'
 import { computed, provide } from 'vue'
 import CharacterIdentity from './parts/CharacterIdentity.vue'
+import ExtensionSections from '@/extensions/ExtensionSections.vue'
 
 const fate = useFate()
 const { context } = storeToRefs(fate)
@@ -31,6 +32,7 @@ const components = computed<FateModuleComponent[]>(() => fate.getModuleComponent
 			:key="component"
 			v-model="character"
 		/>
+		<ExtensionSections v-model="character" />
 	</div>
 	<ion-label
 		v-else-if="isLoaded && fate.isReady"

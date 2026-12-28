@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from '@ionic/vue-router'
 import type { RouteRecordRaw } from 'vue-router'
 import AppTabs from '../views/AppTabs.vue'
 import { ACTUAL_POLICY_VERSION_DATE, DATE_KEY, VERSION_KEY } from '@/composables/usePolicy'
+import { extensionRoutes } from '@/extensions/routes'
 
 export const ROUTES = {
 	START_SCREEN: '/',
@@ -95,7 +96,8 @@ const routes: Array<RouteRecordRaw> = [
 				// install-list-only ModsManagePage.vue as its "Installed" tab.
 				path: tabRoute(ROUTES.SETTINGS_MODS),
 				component: () => import('@/views/mods/ModStorePage.vue')
-			}
+			},
+			...extensionRoutes
 		]
 	}
 ]

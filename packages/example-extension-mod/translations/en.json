@@ -1,0 +1,12 @@
+{
+	"characters": "Characters on this device: {count}",
+	"count": "Opened {count} times",
+	"description": {
+		"full": "Shows what an extension can do: a tab, a settings page, a section on the sheet, its own storage, and the sheet of any character.",
+		"short": "Example of an extension"
+	},
+	"name": "Example extension",
+	"rename": "Add ! to the name",
+	"settings": "Example settings",
+	"tab": "Example"
+}

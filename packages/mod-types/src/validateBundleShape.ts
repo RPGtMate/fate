@@ -1,3 +1,4 @@
+import { validateExtension } from './extension.ts'
 import type { FateModBundle, FateModCapability } from './bundle'
 
 const LIFECYCLE_FNS = ['onInstall', 'onUninstall', 'onReconfigure'] as const
@@ -25,7 +26,8 @@ const MANIFEST_ONLY_KEYS = ['id', 'version', 'sdk', 'capabilities', 'dependencie
 const CAPABILITY_SECTIONS = [
 	['components', 'sheetComponents'],
 	['dice', 'dice'],
-	['theme', 'theme']
+	['theme', 'theme'],
+	['extension', 'extension']
 ] as const satisfies readonly (readonly [keyof FateModBundle, FateModCapability])[]
 
 /**
@@ -96,6 +98,10 @@ export function validateBundleShape(bundle: unknown, capabilities: FateModCapabi
 		if (theme.css.length > THEME_CSS_MAX_BYTES) {
 			throw new Error(`bundle.theme.css is ${(theme.css.length / 1024).toFixed(0)}KB, over the ${THEME_CSS_MAX_BYTES / 1024}KB limit for a theme mod`)
 		}
+	}
+
+	if (b.extension !== undefined) {
+		validateExtension(b.extension)
 	}
 
 	if (b.dice !== undefined) {

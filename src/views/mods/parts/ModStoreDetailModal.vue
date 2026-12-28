@@ -23,6 +23,7 @@ import { getIndex, type RegistryModEntry } from '@/mods/registryClient'
 import { confirmRemoveMod } from '@/utils/helpers/dialog'
 import { showErrorToast, showSuccessToast } from '@/utils/helpers/toast'
 import useCharacter from '@/store/useCharacter'
+import { withRequirements } from '@/extensions/withRequirements'
 
 const { entry } = defineProps<{ entry: RegistryModEntry }>()
 const emit = defineEmits<{ changed: [] }>()
@@ -87,9 +88,9 @@ watch(
 async function performVersionAction() {
 	pending.value = installedVersion.value ? 'updating' : 'installing'
 	try {
-		const result = installedVersion.value
-			? await changeRegistryVersion(entry.id, selectedVersion.value)
-			: await installFromRegistry(entry.id, selectedVersion.value)
+		const result = await withRequirements(() =>
+			installedVersion.value ? changeRegistryVersion(entry.id, selectedVersion.value) : installFromRegistry(entry.id, selectedVersion.value)
+		)
 		if (result.ok) {
 			await showSuccessToast(installedVersion.value ? 'settings.mods.updateSuccess' : 'settings.mods.installSuccess', { id: strings.value.name })
 			await refreshState()

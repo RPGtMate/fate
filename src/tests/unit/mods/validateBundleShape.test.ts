@@ -69,4 +69,14 @@ describe('validateBundleShape', () => {
 	it('rejects dice when the dice capability is not declared', () => {
 		expect(() => validateBundleShape({ dice: { shapes: [] } }, ['theme'])).toThrow(/"dice" capability/)
 	})
+
+	it('validates the extension section', () => {
+		const page = { id: 'table', place: 'tab', title: 't.title', icon: 'x', component: {} }
+		expect(() => validateBundleShape({ extension: { pages: [page], setup() {} } }, ['extension'])).not.toThrow()
+		expect(() => validateBundleShape({ extension: {} }, ['sheetComponents'])).toThrow(/"extension" capability/)
+		expect(() => validateBundleShape({ extension: { setup: 1 } }, ['extension'])).toThrow(/setup must be a function/)
+		expect(() => validateBundleShape({ extension: { pages: [{ ...page, id: 'a/b' }] } }, ['extension'])).toThrow(/pages\[0\]/)
+		expect(() => validateBundleShape({ extension: { pages: [{ ...page, place: 'top' }] } }, ['extension'])).toThrow(/pages\[0\]/)
+		expect(() => validateBundleShape({ extension: { pages: [page, page] } }, ['extension'])).toThrow(/two pages/)
+	})
 })

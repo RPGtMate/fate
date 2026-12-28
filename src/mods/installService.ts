@@ -12,12 +12,15 @@ import appVersion from '@/utils/helpers/appVersion'
 import { markModReloadRequired } from '@/mods/reloadState'
 import { uninstallModule } from '@/modules/utils/uninstallModules'
 import { buildStaticContext } from '@/modules/utils/buildStaticContext'
+import { deleteExtensionStore } from '@/extensions/store'
+import { missingRequirements } from '@/extensions/requirements'
 import { safeClone } from '@/utils/helpers/clone'
 import { constants, templates } from '@/utils/config'
 import type { Character, FateContext } from '@/types'
 import { deleteModData, type FateModuleManifest } from '@fate-app/mod-types'
 
-export type InstallOutcome = { ok: true; manifest: FateModuleManifest } | { ok: false; error: string }
+/** `needs`: it failed only because these mods are missing. */
+export type InstallOutcome = { ok: true; manifest: FateModuleManifest } | { ok: false; error: string; needs?: string[] }
 export type SimpleOutcome = { ok: true } | { ok: false; error: string }
 export type RemoveOutcome = { ok: true; uninstallFailures?: string[] } | { ok: false; reason: 'error'; error: string }
 
@@ -42,7 +45,7 @@ export interface FetchedModFiles {
 	sha256: string
 }
 
-export type FetchResult<T> = { ok: true; data: T } | { ok: false; error: string }
+export type FetchResult<T> = { ok: true; data: T } | { ok: false; error: string; needs?: string[] }
 
 /** Exported for reuse by devMode.ts, which needs the same fetch logic tagged `source: 'dev'` instead of persisted through installFromUrl's built-in/duplicate checks. */
 export async function fetchManifest(baseUrl: string): Promise<FetchResult<Record<string, unknown>>> {
@@ -61,7 +64,8 @@ export async function fetchManifest(baseUrl: string): Promise<FetchResult<Record
 		if (!isValidModId(manifest.id)) {
 			return { ok: false, error: invalidModIdMessage(manifest.id) }
 		}
-		return { ok: true, data: manifest }
+		const missing = missingRequirements(manifest)
+		return missing ? { ok: false, ...missing } : { ok: true, data: manifest }
 	} catch (e) {
 		return { ok: false, error: `Could not fetch manifest: ${errorMessage(e)}` }
 	}
@@ -286,6 +290,7 @@ export async function remove(id: string): Promise<RemoveOutcome> {
 		}
 
 		await modsService.delete(id)
+		await deleteExtensionStore(id)
 		ModRegistry.remove(id)
 		markModReloadRequired()
 		return uninstallFailures.length > 0 ? { ok: true, uninstallFailures } : { ok: true }
@@ -504,7 +509,7 @@ export async function installFromRegistry(id: string, version?: string): Promise
 
 	const fetched = await fetchRegistryRelease(entry, release)
 	if (!fetched.ok) {
-		return { ok: false, error: fetched.error }
+		return fetched
 	}
 
 	const now = Date.now()
@@ -565,7 +570,7 @@ export async function changeRegistryVersion(id: string, version?: string): Promi
 
 	const fetched = await fetchRegistryRelease(entry, release)
 	if (!fetched.ok) {
-		return { ok: false, error: fetched.error }
+		return fetched
 	}
 
 	const row: StoredMod = {

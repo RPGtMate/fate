@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { IonIcon, IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel } from '@ionic/vue'
 import { informationCircle, language, moon, codeSlashOutline, extensionPuzzleOutline } from 'ionicons/icons'
+import { computed } from 'vue'
 import { ROUTES } from '@/router'
+import { useExtensionPages } from '@/extensions'
+
+const extensionPages = useExtensionPages('settings')
 
 const SETTINGS = [
 	{
@@ -30,6 +34,13 @@ const SETTINGS = [
 		route: ROUTES.SETTINGS_ABOUT
 	}
 ]
+
+/** The pages of extensions come before "About the app". */
+const lines = computed(() => [
+	...SETTINGS.slice(0, -1),
+	...extensionPages.value.map(page => ({ title: page.title, icon: page.icon, route: page.path })),
+	SETTINGS.at(-1)!
+])
 </script>
 
 <template>
@@ -47,7 +58,7 @@ const SETTINGS = [
 			</ion-header>
 			<ion-list inset>
 				<ion-item
-					v-for="page in SETTINGS"
+					v-for="page in lines"
 					:key="page.route"
 					:router-link="page.route"
 					:button="true"

@@ -2,6 +2,7 @@ import type { Component } from 'vue'
 import type { Character, FatePatch } from './character'
 import type { FateConstants, FateContext, FateShared, FateTemplates } from './context'
 import type { FateModCapability, FateModDice, FateModTheme } from './bundle'
+import type { FateExtension } from './extension'
 
 export interface FateModuleComponent {
 	id: string
@@ -54,6 +55,8 @@ export interface FateModuleManifest {
 	dice?: FateModDice
 	/** Present when capabilities includes 'theme' — spread onto the manifest by assembleMod() from the bundle */
 	theme?: FateModTheme
+	/** Present when capabilities includes 'extension' — spread onto the manifest by assembleMod() from the bundle */
+	extension?: FateExtension
 
 	extra?: {
 		[key: string]: unknown

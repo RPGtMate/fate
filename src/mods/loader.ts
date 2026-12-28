@@ -213,7 +213,7 @@ export async function loadExternalMod(row: StoredMod): Promise<FateModuleManifes
 	if (Array.isArray(manifest.capabilities) && manifest.capabilities.includes('dice')) {
 		await loadDiceLibs()
 	}
-	if (Array.isArray(manifest.capabilities) && manifest.capabilities.includes('sheetComponents')) {
+	if (Array.isArray(manifest.capabilities) && manifest.capabilities.some(capability => capability === 'sheetComponents' || capability === 'extension')) {
 		await loadSharedComponents()
 	}
 	const bundle: unknown = await importBlobModule(row.bundleCode)

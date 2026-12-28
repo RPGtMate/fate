@@ -40,7 +40,8 @@ describe('mod-facing ABI surface', () => {
 			'deleteModData',
 			'getModData',
 			'setModData',
-			'validateBundleShape'
+			'validateBundleShape',
+			'validateExtension'
 		])
 	})
 })

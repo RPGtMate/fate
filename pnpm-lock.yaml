@@ -264,6 +264,34 @@ importers:
         specifier: 8.1.6
         version: 8.1.6(@types/node@26.1.1)(jiti@2.7.0)(terser@5.49.0)(yaml@2.9.0)
 
+  packages/example-extension-mod:
+    dependencies:
+      '@fate-app/mod-types':
+        specifier: workspace:*
+        version: link:../mod-types
+    devDependencies:
+      '@fate-app/mod-build':
+        specifier: workspace:*
+        version: link:../mod-build
+      '@ionic/vue':
+        specifier: 8.8.15
+        version: 8.8.15(@stencil/core@4.43.5)(vue-router@5.2.0(@vue/compiler-sfc@3.5.44)(pinia@4.0.2(@vue/devtools-api@8.1.5)(typescript@6.0.3)(vue@3.5.44(typescript@6.0.3)))(rolldown@1.1.5)(rollup@4.62.2)(vite@8.1.6(@types/node@26.1.1)(jiti@2.7.0)(terser@5.49.0)(yaml@2.9.0))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
+      '@vitejs/plugin-vue':
+        specifier: 6.0.8
+        version: 6.0.8(vite@8.1.6(@types/node@26.1.1)(jiti@2.7.0)(terser@5.49.0)(yaml@2.9.0))(vue@3.5.44(typescript@6.0.3))
+      ionicons:
+        specifier: 8.0.13
+        version: 8.0.13
+      vite:
+        specifier: 8.1.6
+        version: 8.1.6(@types/node@26.1.1)(jiti@2.7.0)(terser@5.49.0)(yaml@2.9.0)
+      vue:
+        specifier: 3.5.44
+        version: 3.5.44(typescript@6.0.3)
+      vue-i18n:
+        specifier: 11.4.14
+        version: 11.4.14(vue@3.5.44(typescript@6.0.3))
+
   packages/example-mod:
     dependencies:
       '@fate-app/mod-types':
@@ -2890,6 +2918,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   global-directory@5.0.0:
     resolution: {integrity: sha512-1pgFdhK3J2LeM+dVf2Pd424yHx2ou338lC0ErNP2hPx4j8eW1Sp0XqSjNxtk6Tc4Kr5wlWtSvz8cn2yb7/SG/w==}

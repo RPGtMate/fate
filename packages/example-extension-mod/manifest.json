@@ -1,0 +1,15 @@
+{
+	"appVersion": ">=2.0.0",
+	"author": { "name": "Stanislav Sonder" },
+	"capabilities": ["extension"],
+	"description": { "full": "t.description.full", "short": "t.description.short" },
+	"entry": "bundle.mjs",
+	"id": "sonder@example-extension",
+	"languages": ["en"],
+	"loadPriority": 10,
+	"name": "t.name",
+	"published": false,
+	"sdk": "^3.1.0",
+	"tags": ["example"],
+	"version": "1.0.0"
+}

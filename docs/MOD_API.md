@@ -180,6 +180,56 @@ mod — those modules are compiled into the host bundle and never shipped to
 you; importing them isn't possible and wouldn't resolve at load time even
 if it were.
 
+### 2c. The `extension` capability
+
+A **mod** changes a character sheet. An **extension** adds to the app itself: a tab, a settings page, a section on every sheet, work in
+the background, or something that other mods build on. It has `"capabilities": ["extension"]` and `"sdk": "^3.1.0"`, and is never part of
+a character's `_modules`. An older app refuses it before any of its code runs.
+
+```ts
+export default defineFateMod({
+  extension: {
+    pages: [
+      { id: 'main', place: 'tab', title: 't.tab', icon: flaskOutline, component: Tab },
+      { id: 'options', place: 'settings', title: 't.options', icon: flaskOutline, component: Options },
+      { id: 'section', place: 'sheet', title: 't.name', icon: flaskOutline, component: Section }
+    ],
+    async setup(host) { /* once per start of the app */ }
+  }
+})
+```
+
+- `tab` adds a button to the bottom bar, before Settings; `settings` adds a line to the settings list. Such a page is rendered inside the
+  host's `<ion-page>`, stays alive while other pages are open, and gets the prop `active` (is it on the screen). Ionic's own page hooks
+  (`onIonViewDidEnter`…) do not reach it.
+- `sheet` adds a section at the end of the open character's sheet, with `v-model` for the character (render contract below).
+- Nothing is rendered before `setup` has finished. An error in `setup` or while drawing turns off this extension; the rest of the app goes on.
+- `host` (type `FateExtensionHost`, every method is described in `packages/mod-types/src/extension.ts`):
+  - `store`: `get(key)`, `set(entries)`: own storage on this device, all entries or none; deleted together with the mod.
+  - `characters`: `openId`, `list`, `get`, `add`, `remove`, `change(id, edit)`, `onChange(handler)`. What is handed out is a copy;
+    `change` works on the latest version, also of the character that is open on the sheet right now.
+  - `sheetMods()`, `install(character)`, `CharacterView`: the sheet of any character, also one that is not stored here.
+  - `badge(page, on)`: a dot on the button of one of its tabs.
+  - `native(plugin)`: a native Capacitor plugin, if this build of the app has it.
+  - `provide(api)` and `use(modId)`: one extension for another.
+
+**One extension for another.** Name what you need in `dependencies` of `manifest.json`. The app does not install the mod without it (the
+Mod Store offers to install both), runs its `setup` after the other one's, and hands over what that one provided:
+
+```ts
+// author@ai
+setup(host) { host.provide({ ask: (question: string) => … }) }
+// author@ai-names, "dependencies": { "author@ai": "^1.0.0" }
+setup(host) { ai = host.use<Ai>('author@ai') }
+```
+
+A dependency can also be an ordinary mod; then it only has to be there. Sheet mods cannot depend on an extension: their dependencies are
+checked against the mods of the character.
+
+Working example: `packages/example-extension-mod`. How the app does it: `src/extensions/README.md`.
+
+**Trust**: an extension can read and change every character on the device. The user sees the same warning as for any mod (§8).
+
 ### The character-sheet render contract
 
 Your components receive the currently-edited character as a `v-model`
@@ -326,7 +376,7 @@ change fully take effect. "Later" leaves a restart banner in the Mod Store.
 | `published` | no | when `false`, the mod is omitted from `registry.json` and hidden from the Mod Store; defaults to `true` when omitted. Artifacts are still published to gh-pages for dev-mode and install-from-URL |
 | `sdk` | yes | semver range gating the **ABI version** (`FateSDK.version`) — see Versioning below. A manifest without a valid range is refused |
 | `entry` | yes | relative path to your bundle, conventionally `"bundle.mjs"` |
-| `capabilities` | yes | non-empty list of `sheetComponents` (a character-sheet section), `dice` (§2a) and/or `theme` (an app skin). Anything else is refused; your bundle may only export the sections of the capabilities you declare |
+| `capabilities` | yes | non-empty list of `sheetComponents` (a character-sheet section), `dice` (§2a), `theme` (an app skin) and/or `extension` (§2c). Anything else is refused; your bundle may only export the sections of the capabilities you declare |
 | `config` | no | `{ groups: [], options: [] }` — declarative settings schema, rendered by the host's existing config UI, unchanged from 1.x |
 
 ## 7. Versioning rules

@@ -2,6 +2,7 @@ import type { Character, FatePatch } from './character'
 import type { FateContext, FateConstants, FateTemplates } from './context'
 import type { FateModuleComponent } from './manifest'
 import type { DiceConstructor, DiceMaterial } from './dice'
+import type { FateExtension } from './extension'
 
 /** The executable half of a mod — the default export of bundle.mjs */
 export interface FateModBundle {
@@ -16,6 +17,7 @@ export interface FateModBundle {
 	/** Capability sections. */
 	dice?: FateModDice
 	theme?: FateModTheme
+	extension?: FateExtension
 }
 
 export interface FateModDice {
@@ -28,7 +30,7 @@ export interface FateModTheme {
 }
 
 /** Every capability the host understands. A manifest declaring anything else is refused at load. */
-export const FATE_MOD_CAPABILITIES = ['sheetComponents', 'dice', 'theme'] as const
+export const FATE_MOD_CAPABILITIES = ['sheetComponents', 'dice', 'theme', 'extension'] as const
 
 export type FateModCapability = (typeof FATE_MOD_CAPABILITIES)[number]
 

@@ -19,7 +19,8 @@ const BUNDLE_KEYS = {
 	onReconfigure: true,
 	patches: true,
 	dice: true,
-	theme: true
+	theme: true,
+	extension: true
 } satisfies Record<keyof FateModBundle, true>
 
 /**

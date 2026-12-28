@@ -12,6 +12,7 @@ import { initMods } from '@/mods/loader'
 import { refreshIndex } from '@/mods/registryClient'
 import { applyPersistedSkin } from '@/composables/useSkins'
 import { installFateSDK } from '@/mods/sdk'
+import { registerExtensions, startExtensions } from '@/extensions'
 
 installFateSDK()
 
@@ -85,7 +86,11 @@ window.addEventListener('unhandledrejection', event => {
 // rules 2 and 3).
 initMods().finally(() => {
 	applyPersistedSkin()
-	router.isReady().then(() => app.mount('#app'))
+	registerExtensions()
+	router.isReady().then(() => {
+		app.mount('#app')
+		void startExtensions()
+	})
 	// Registry index refresh is a pure background concern — never awaited,
 	// never blocks boot. refreshIndex() itself never throws.
 	refreshIndex()
