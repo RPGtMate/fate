@@ -50,6 +50,7 @@
 		"your-characters": "Hahmosi"
 	},
 	"common": {
+		"rules": "Säännöt",
 		"actions": {
 			"add": "Lisää",
 			"back": "Takaisin",
@@ -247,6 +248,14 @@
 		},
 		"language": "Kieli",
 		"mods": {
+			"needs": {
+				"off": "Poistamme käytöstä myös kaiken, mikä tarvitsee tätä modia: {mods}",
+				"on": "Otamme käyttöön myös kaiken, mitä tämä modi tarvitsee: {mods}",
+				"get": "Asennamme myös kaiken, mitä tämä modi tarvitsee: {mods}",
+				"back": "Otetaanko myös tästä modista riippuva sisältö käyttöön? {mods}"
+			},
+			"extensions": "Lisäosat",
+			"moreRules": "Lisää sääntöjä: modikaupassa",
 			"actions": {
 				"disable": "Poista käytöstä",
 				"enable": "Ota käyttöön",

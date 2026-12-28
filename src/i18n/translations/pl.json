@@ -50,6 +50,7 @@
 		"your-characters": "Twoje postacie"
 	},
 	"common": {
+		"rules": "Zasady",
 		"actions": {
 			"add": "Dodaj",
 			"back": "Wstecz",
@@ -247,6 +248,14 @@
 		},
 		"language": "Język",
 		"mods": {
+			"needs": {
+				"off": "Wyłączymy też wszystko, co zależy od tego moda: {mods}",
+				"on": "Włączymy też wszystko, czego potrzebuje ten mod: {mods}",
+				"get": "Zainstalujemy też wszystko, czego potrzebuje ten mod: {mods}",
+				"back": "Włączyć też to, co zależy od tego moda? {mods}"
+			},
+			"extensions": "Rozszerzenia",
+			"moreRules": "Więcej zasad: w sklepie z modami",
 			"actions": {
 				"disable": "Wyłącz",
 				"enable": "Włącz",

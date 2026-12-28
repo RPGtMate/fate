@@ -1,16 +1,18 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { IonIcon, IonCheckbox, IonItem, IonList, IonLabel, IonNote, IonInput, IonBadge, IonButton } from '@ionic/vue'
+import { computed, ref } from 'vue'
+import { IonIcon, IonCheckbox, IonItem, IonList, IonLabel, IonNote, IonInput, IonBadge, IonButton, IonSelect, IonSelectOption, IonToggle } from '@ionic/vue'
 import { informationOutline, settings } from 'ionicons/icons'
 import type { Character, CharacterModules } from '@/types'
 import { getSheetModules } from '@/mods/getSheetModules'
 import ModalWindow from '@/components/ui/ModalWindow.vue'
 import ModuleInfo from '@/components/CharacterCreate/ModuleInfo.vue'
 import useFate from '@/store/useFate'
+import { ROUTES } from '@/router'
 import CharacterService from '@/service/character.service'
 import { useModuleSelection } from '@/composables/useModuleSelection'
 import type { FateModuleManifest } from '@/modules/utils/types'
 import { storeToRefs } from 'pinia'
+import { APPROACHES_MOD, LIBRARY_MOD, modsOf, RULE_MODS, RULES, rulesOf, type Rules } from '@/mods/rules/rulesets'
 
 const {
 	initialConfig,
@@ -28,7 +30,16 @@ const emit = defineEmits<{
 }>()
 
 const { context } = storeToRefs(useFate())
-const { modulesForDisplay, toggleModule, importConfiguration, getConfigs } = useModuleSelection(getSheetModules(), initialConfig)
+const { modulesForDisplay, toggleModule, choose, importConfiguration, getConfigs } = useModuleSelection(getSheetModules(), initialConfig)
+
+const sheetModules = [...getSheetModules().values()].map(({ id, tags }) => ({ id, core: tags.includes('core') }))
+const has = (id: string) => sheetModules.some(mod => mod.id === id)
+/** The rules are nothing but a choice of mods, so what is ticked below decides what is shown here. */
+const rules = computed(() => rulesOf(modulesForDisplay.value.filter(mod => mod.isSelected).map(mod => mod.id)))
+const available = RULES.filter(one => one === 'core' || has(`rpgtmate@${one}`))
+function setRules(next: Rules, approaches: boolean) {
+	choose(RULE_MODS, modsOf(next, approaches, sheetModules).filter(id => RULE_MODS.includes(id) || id === LIBRARY_MOD))
+}
 
 const name = ref<string>(initialName || '')
 
@@ -82,6 +93,43 @@ async function update() {
 				:disabled="!!initialName"
 				:label="$t('character.name')"
 			/>
+		</ion-item>
+		<ion-item v-if="available.length > 1">
+			<ion-select
+				data-testid="rules-select"
+				interface="popover"
+				:label="$t('common.rules')"
+				:value="rules.rules"
+				@ion-change="setRules($event.detail.value, $event.detail.value === 'accelerated' && has(APPROACHES_MOD))"
+			>
+				<ion-select-option
+					v-for="one in available"
+					:key="one"
+					:value="one"
+				>
+					Fate {{ one[0]!.toUpperCase() + one.slice(1) }}
+				</ion-select-option>
+			</ion-select>
+		</ion-item>
+		<ion-item
+			v-else
+			:router-link="ROUTES.SETTINGS_MODS"
+			detail
+			data-testid="more-rules"
+		>
+			<ion-label class="ion-text-wrap">
+				Fate Core
+				<p>{{ $t('settings.mods.moreRules') }}</p>
+			</ion-label>
+		</ion-item>
+		<ion-item v-if="has(APPROACHES_MOD)">
+			<ion-toggle
+				data-testid="approaches-toggle"
+				:checked="rules.approaches"
+				@ion-change="setRules(rules.rules, $event.detail.checked)"
+			>
+				{{ $t(`${APPROACHES_MOD}.label`) }}
+			</ion-toggle>
 		</ion-item>
 	</ion-list>
 

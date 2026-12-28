@@ -50,6 +50,7 @@
 		"your-characters": "Karakter Anda"
 	},
 	"common": {
+		"rules": "Aturan",
 		"actions": {
 			"add": "Tambah",
 			"back": "Kembali",
@@ -247,6 +248,14 @@
 		},
 		"language": "Bahasa",
 		"mods": {
+			"needs": {
+				"off": "Mod yang bergantung pada mod ini juga akan dinonaktifkan: {mods}",
+				"on": "Mod yang dibutuhkan mod ini juga akan diaktifkan: {mods}",
+				"get": "Mod yang dibutuhkan mod ini juga akan diinstal: {mods}",
+				"back": "Aktifkan juga mod yang bergantung padanya? {mods}"
+			},
+			"extensions": "Ekstensi",
+			"moreRules": "Aturan lainnya: di toko mod",
 			"actions": {
 				"disable": "Nonaktifkan",
 				"enable": "Aktifkan",

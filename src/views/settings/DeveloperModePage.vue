@@ -21,7 +21,9 @@ import { ROUTES } from '@/router'
 import useDeveloperMode from '@/composables/useDeveloperMode'
 import useDebug from '@/composables/useDebug'
 import useRegistryBase, { DEFAULT_REGISTRY_BASE } from '@/composables/useRegistryBase'
-import { installFromUrl, previewManifestId } from '@/mods/installService'
+import { withRequirements } from '@/extensions/withRequirements'
+import { askToReloadAfter } from '@/mods/reloadState'
+import { installFromFile, installFromUrl, previewManifestId, readModFile } from '@/mods/installService'
 import { connectDevMod, disconnectDevMod } from '@/mods/devMode'
 import { confirmInstallFromUrl } from '@/utils/helpers/dialog'
 import { showErrorToast, showSuccessToast } from '@/utils/helpers/toast'
@@ -91,7 +93,7 @@ async function install() {
 			return
 		}
 
-		const result = await installFromUrl(baseUrl)
+		const result = await askToReloadAfter(() => withRequirements(() => installFromUrl(baseUrl)))
 		if (result.ok) {
 			await showSuccessToast('settings.developer.installFromUrl.success', { id: result.manifest.id })
 			url.value = ''
@@ -101,6 +103,22 @@ async function install() {
 	} finally {
 		installing.value = false
 	}
+}
+
+async function installFile(event: Event) {
+	const input = event.target as HTMLInputElement
+	const chosen = input.files?.[0]
+	if (!chosen) return
+	const read = readModFile(await chosen.text())
+	input.value = ''
+	if (!read.ok) {
+		await showErrorToast('settings.developer.installFromUrl.error', { error: read.error })
+		return
+	}
+	if (!(await confirmInstallFromUrl(read.data.manifest.id as string))) return
+	const result = await askToReloadAfter(() => withRequirements(() => installFromFile(read.data)))
+	if (result.ok) await showSuccessToast('settings.developer.installFromUrl.success', { id: result.manifest.id })
+	else await showErrorToast('settings.developer.installFromUrl.error', { error: result.error })
 }
 </script>
 
@@ -166,6 +184,16 @@ async function install() {
 						>
 							{{ $t('settings.developer.installFromUrl.install') }}
 						</ion-button>
+					</ion-item>
+					<ion-item lines="none">
+						<label class="flex flex-col gap-2 py-3">
+							{{ $t('settings.developer.installFromFile') }}
+							<input
+								type="file"
+								data-testid="install-file-input"
+								@change="installFile"
+							/>
+						</label>
 					</ion-item>
 				</ion-list>
 

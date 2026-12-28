@@ -22,8 +22,9 @@ import {
 import { getIndex, type RegistryModEntry } from '@/mods/registryClient'
 import { confirmRemoveMod } from '@/utils/helpers/dialog'
 import { showErrorToast, showSuccessToast } from '@/utils/helpers/toast'
+import { askToReloadAfter } from '@/mods/reloadState'
 import useCharacter from '@/store/useCharacter'
-import { withRequirements } from '@/extensions/withRequirements'
+import { dependentsNote, offerBack, offerCompanions, turnOffDependents, withRequirements } from '@/extensions/withRequirements'
 
 const { entry } = defineProps<{ entry: RegistryModEntry }>()
 const emit = defineEmits<{ changed: [] }>()
@@ -85,17 +86,24 @@ watch(
 	{ immediate: true }
 )
 
-async function performVersionAction() {
-	pending.value = installedVersion.value ? 'updating' : 'installing'
+const performVersionAction = () => askToReloadAfter(changeVersion)
+
+async function changeVersion() {
+	const isNew = !installedVersion.value
+	pending.value = isNew ? 'installing' : 'updating'
 	try {
 		const result = await withRequirements(() =>
 			installedVersion.value ? changeRegistryVersion(entry.id, selectedVersion.value) : installFromRegistry(entry.id, selectedVersion.value)
 		)
 		if (result.ok) {
-			await showSuccessToast(installedVersion.value ? 'settings.mods.updateSuccess' : 'settings.mods.installSuccess', { id: strings.value.name })
+			await showSuccessToast(isNew ? 'settings.mods.installSuccess' : 'settings.mods.updateSuccess', { id: strings.value.name })
+			if (isNew) {
+				await offerBack(entry.id)
+				await offerCompanions(entry.id)
+			}
 			await refreshState()
 			emit('changed')
-		} else {
+		} else if (!result.cancelled) {
 			await showErrorToast('settings.mods.errors.action', { error: result.error })
 		}
 	} finally {
@@ -113,14 +121,18 @@ async function performRemove() {
 	if (
 		!(await confirmRemoveMod(
 			strings.value.name,
-			usedBy.map(character => character.name)
+			usedBy.map(character => character.name),
+			await dependentsNote(entry.id)
 		))
 	) {
 		return
 	}
 	pending.value = 'removing'
 	try {
-		const result = await remove(entry.id)
+		const result = await askToReloadAfter(async () => {
+			await turnOffDependents(entry.id)
+			return remove(entry.id)
+		})
 		if (result.ok) {
 			const currentId = characterStore.character?.id
 			if (currentId != null && usedBy.some(character => character.id === currentId)) {

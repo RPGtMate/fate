@@ -50,6 +50,7 @@
 		"your-characters": "Dine karakterer"
 	},
 	"common": {
+		"rules": "Regler",
 		"actions": {
 			"add": "Tilføj",
 			"back": "Tilbage",
@@ -247,6 +248,14 @@
 		},
 		"language": "Sprog",
 		"mods": {
+			"needs": {
+				"off": "Vi slår også alt fra, der afhænger af dette mod: {mods}",
+				"on": "Vi slår også alt til, som dette mod kræver: {mods}",
+				"get": "Vi installerer også alt, som dette mod kræver: {mods}",
+				"back": "Vil du også aktivere det, der kræver denne mod? {mods}"
+			},
+			"extensions": "Udvidelser",
+			"moreRules": "Flere regler: i modbutikken",
 			"actions": {
 				"disable": "Deaktiver",
 				"enable": "Aktiver",

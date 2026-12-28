@@ -35,12 +35,8 @@ const SETTINGS = [
 	}
 ]
 
-/** The pages of extensions come before "About the app". */
-const lines = computed(() => [
-	...SETTINGS.slice(0, -1),
-	...extensionPages.value.map(page => ({ title: page.title, icon: page.icon, route: page.path })),
-	SETTINGS.at(-1)!
-])
+/** The pages of extensions come first: they are what a user looks for here. */
+const lines = computed(() => [...extensionPages.value.map(page => ({ title: page.title, icon: page.icon, route: page.path })), ...SETTINGS])
 </script>
 
 <template>

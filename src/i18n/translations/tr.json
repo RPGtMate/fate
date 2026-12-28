@@ -50,6 +50,7 @@
 		"your-characters": "Karakterleriniz"
 	},
 	"common": {
+		"rules": "Kurallar",
 		"actions": {
 			"add": "Ekle",
 			"back": "Geri",
@@ -247,6 +248,14 @@
 		},
 		"language": "Dil",
 		"mods": {
+			"needs": {
+				"off": "Bu moda bağlı olan her şey de kapatılacak: {mods}",
+				"on": "Bu mod için gereken her şey de açılacak: {mods}",
+				"get": "Bu mod için gereken her şey de yüklenecek: {mods}",
+				"back": "Bu moda bağlı her şey de etkinleştirilsin mi? {mods}"
+			},
+			"extensions": "Eklentiler",
+			"moreRules": "Diğer kurallar: mod mağazasında",
 			"actions": {
 				"disable": "Devre dışı bırak",
 				"enable": "Etkinleştir",

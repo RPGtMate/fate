@@ -6,6 +6,8 @@ const { t } = i18n.global
 
 const reloadRequired = ref(false)
 let promptOpen = false
+let held = 0
+let askLater = false
 
 /**
  * Installing, removing, enabling or disabling a mod is only fully applied by a
@@ -15,7 +17,22 @@ let promptOpen = false
  */
 export function markModReloadRequired(): void {
 	reloadRequired.value = true
-	void promptModReload()
+	if (held) askLater = true
+	else void promptModReload()
+}
+
+/** For a change of several mods with questions of its own: the restart is offered once, when all of it is done, so that it cannot be cut in half. */
+export async function askToReloadAfter<T>(changes: () => Promise<T>): Promise<T> {
+	held++
+	try {
+		return await changes()
+	} finally {
+		held--
+		if (!held && askLater) {
+			askLater = false
+			void promptModReload()
+		}
+	}
 }
 
 export function useModReloadRequired() {

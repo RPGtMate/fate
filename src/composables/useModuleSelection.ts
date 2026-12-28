@@ -137,6 +137,16 @@ export function useModuleSelection(allModules: Map<string, FateModuleManifest>, 
 		}
 	}
 
+	/** Puts exactly the `wanted` ones of these modules on, in one go: no order of ticking could satisfy dependencies and incompatibilities. */
+	function choose(among: string[], wanted: string[]) {
+		for (const id of among) selectedIds.value.delete(id)
+		for (const id of wanted) {
+			if (!allModules.has(id)) continue
+			selectedIds.value.add(id)
+			configMap[id] ??= {}
+		}
+	}
+
 	function importConfiguration(configuration: CharacterModules) {
 		for (const [modId, data] of Object.entries(configuration)) {
 			if (allModules.has(modId)) {
@@ -177,6 +187,7 @@ export function useModuleSelection(allModules: Map<string, FateModuleManifest>, 
 		modulesForDisplay,
 		getConfigs,
 		toggleModule,
+		choose,
 		importConfiguration
 	}
 }

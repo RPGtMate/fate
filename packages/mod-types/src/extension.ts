@@ -4,7 +4,7 @@ import type { FateContext } from './context'
 
 /**
  * A place in the app that the extension fills.
- * `tab`: a button in the bottom bar, before Settings. `settings`: a line in the settings list. `sheet`: a section at the end of the open character's sheet.
+ * `tab`: a button in the bottom bar, before Settings. `settings`: a line in the settings list. `sheet`: a section under the name on the open character's sheet.
  */
 export interface FateExtensionPage {
 	/** Lowercase letters, digits and hyphens; part of the page's address. */

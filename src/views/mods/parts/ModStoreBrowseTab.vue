@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { IonList, IonItem, IonLabel, IonNote, IonSearchbar, IonToggle, IonSpinner, IonRefresher, IonRefresherContent, IonBadge, IonThumbnail } from '@ionic/vue'
+import { IonList, IonListHeader, IonItem, IonLabel, IonNote, IonSearchbar, IonToggle, IonSpinner, IonRefresher, IonRefresherContent, IonBadge, IonThumbnail } from '@ionic/vue'
 import { getIndex, refreshIndex, type RegistryModEntry } from '@/mods/registryClient'
 import { checkForUpdates, fallbackModStoreImage, getModStoreImageUrl, isEntryCompatible, isEntryPublished } from '@/mods/installService'
 import useRegistryBase from '@/composables/useRegistryBase'
@@ -79,6 +79,14 @@ const filteredEntries = computed(() => {
 	})
 })
 
+/** Extensions add to the app itself, and some mods need them, so they come first. */
+const groups = computed(() =>
+	[
+		{ id: 'extensions', entries: filteredEntries.value.filter(entry => entry.kind === 'extension') },
+		{ id: 'title', entries: filteredEntries.value.filter(entry => entry.kind !== 'extension') }
+	].filter(group => group.entries.length)
+)
+
 function coverSrc(entry: RegistryModEntry): string {
 	return getModStoreImageUrl(entry, getRegistryBase())
 }
@@ -135,12 +143,18 @@ function openDetail(entry: RegistryModEntry) {
 	>
 		{{ $t('settings.mods.browse.loadError', { error: loadError }) }}
 	</ion-note>
+	<template v-else-if="filteredEntries.length">
 	<ion-list
-		v-else-if="filteredEntries.length"
+		v-for="group in groups"
+		:key="group.id"
 		:inset="true"
+		:data-testid="`mod-store-${group.id}`"
 	>
+		<ion-list-header v-if="groups.length > 1">
+			<ion-label>{{ $t(`settings.mods.${group.id}`) }}</ion-label>
+		</ion-list-header>
 		<ion-item
-			v-for="entry in filteredEntries"
+			v-for="entry in group.entries"
 			:key="entry.id"
 			button
 			data-testid="mod-store-entry"
@@ -188,6 +202,7 @@ function openDetail(entry: RegistryModEntry) {
 			</ion-label>
 		</ion-item>
 	</ion-list>
+	</template>
 	<ion-note
 		v-else
 		class="ion-padding block"

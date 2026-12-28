@@ -50,6 +50,7 @@
 		"your-characters": "Wahusika Wako"
 	},
 	"common": {
+		"rules": "Kanuni",
 		"actions": {
 			"add": "Ongeza",
 			"back": "Rudi",
@@ -247,6 +248,14 @@
 		},
 		"language": "Lugha",
 		"mods": {
+			"needs": {
+				"off": "Pia tutazima chochote kinachotegemea mod hii: {mods}",
+				"on": "Pia tutawasha chochote kinachohitajika na mod hii: {mods}",
+				"get": "Pia tutasakinisha chochote kinachohitajika na mod hii: {mods}",
+				"back": "Ungependa pia kuwasha kila kitu kinachotegemea mod hii? {mods}"
+			},
+			"extensions": "Viendelezi",
+			"moreRules": "Kanuni zaidi: kwenye duka la modi",
 			"actions": {
 				"disable": "Zima",
 				"enable": "Washa",

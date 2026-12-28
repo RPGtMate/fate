@@ -53,3 +53,6 @@ android/.idea
 
 # Release pipeline temp output
 /release-artifacts
+
+# test builds and the key they are signed with
+/private/

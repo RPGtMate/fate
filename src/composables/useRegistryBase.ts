@@ -3,7 +3,8 @@ import useDeveloperMode from './useDeveloperMode'
 
 const STORAGE_KEY = 'registryBaseOverride'
 
-export const DEFAULT_REGISTRY_BASE = 'https://stanislavsonder.github.io/fate-mods'
+/** A fork of the app names its own registry in `.env`; everything the Mod Store shows and installs comes from there. */
+export const DEFAULT_REGISTRY_BASE = (import.meta.env.VITE_MOD_REGISTRY as string | undefined) || 'https://stanislavsonder.github.io/fate-mods'
 
 function getSavedValue(): string {
 	return localStorage.getItem(STORAGE_KEY) ?? ''

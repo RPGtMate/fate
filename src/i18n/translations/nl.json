@@ -50,6 +50,7 @@
 		"your-characters": "Jouw personages"
 	},
 	"common": {
+		"rules": "Regels",
 		"actions": {
 			"add": "Toevoegen",
 			"back": "Terug",
@@ -247,6 +248,14 @@
 		},
 		"language": "Taal",
 		"mods": {
+			"needs": {
+				"off": "We schakelen ook alles uit wat van deze mod afhangt: {mods}",
+				"on": "We schakelen ook alles in wat deze mod nodig heeft: {mods}",
+				"get": "We installeren ook alles wat deze mod nodig heeft: {mods}",
+				"back": "Ook inschakelen wat afhankelijk is van deze mod? {mods}"
+			},
+			"extensions": "Uitbreidingen",
+			"moreRules": "Meer regels: in de modwinkel",
 			"actions": {
 				"disable": "Uitschakelen",
 				"enable": "Inschakelen",

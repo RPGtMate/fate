@@ -50,6 +50,7 @@
 		"your-characters": "Vos personnages"
 	},
 	"common": {
+		"rules": "Règles",
 		"actions": {
 			"add": "Ajouter",
 			"back": "Retour",
@@ -247,6 +248,14 @@
 		},
 		"language": "Langue",
 		"mods": {
+			"needs": {
+				"off": "Nous désactiverons aussi ce qui dépend de ce mod : {mods}",
+				"on": "Nous activerons aussi ce dont ce mod a besoin : {mods}",
+				"get": "Nous installerons aussi ce dont ce mod a besoin : {mods}",
+				"back": "Activer aussi ce qui dépend de ce mod ? {mods}"
+			},
+			"extensions": "Extensions",
+			"moreRules": "Plus de règles : dans la boutique de mods",
 			"actions": {
 				"disable": "Désactiver",
 				"enable": "Activer",

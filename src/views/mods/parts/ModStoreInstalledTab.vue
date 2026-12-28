@@ -3,9 +3,11 @@ import { IonBadge, IonButton, IonButtons, IonItem, IonLabel, IonList, IonNote, I
 import { onMounted, ref } from 'vue'
 import { ModRegistry, type ModSource, type ModStatus } from '@/mods/modRegistry'
 import { safeManifest } from '@/mods/loader'
+import { askToReloadAfter } from '@/mods/reloadState'
 import { registerModTranslations } from '@/mods/registerModTranslations'
 import { modsService } from '@/db/tables/mods'
-import { checkForUpdates, getCharactersUsingMod, setEnabled, update, updateFromRegistry, remove } from '@/mods/installService'
+import { checkForUpdates, getCharactersUsingMod, update, updateFromRegistry, remove } from '@/mods/installService'
+import { dependentsNote, turnOff, turnOffDependents, turnOn, withRequirements } from '@/extensions/withRequirements'
 import { confirmRemoveMod } from '@/utils/helpers/dialog'
 import { showErrorToast, showSuccessToast, showWarningToast } from '@/utils/helpers/toast'
 import useCharacter from '@/store/useCharacter'
@@ -75,8 +77,8 @@ defineExpose({ refresh })
 async function toggleEnabled(row: ModRow) {
 	busyId.value = row.id
 	try {
-		const result = await setEnabled(row.id, row.status === 'disabled')
-		if (!result.ok) {
+		const result = await askToReloadAfter(() => (row.status === 'disabled' ? turnOn(row.id) : turnOff(row.id)))
+		if (!result.ok && !result.cancelled) {
 			await showErrorToast('settings.mods.errors.action', { error: result.error })
 		}
 	} finally {
@@ -88,8 +90,8 @@ async function toggleEnabled(row: ModRow) {
 async function retry(row: ModRow) {
 	busyId.value = row.id
 	try {
-		const result = await setEnabled(row.id, true)
-		if (!result.ok) {
+		const result = await askToReloadAfter(() => turnOn(row.id))
+		if (!result.ok && !result.cancelled) {
 			await showErrorToast('settings.mods.errors.action', { error: result.error })
 		}
 	} finally {
@@ -102,10 +104,10 @@ async function updateMod(row: ModRow) {
 	busyId.value = row.id
 	updatingId.value = row.id
 	try {
-		const result = row.source === 'registry' ? await updateFromRegistry(row.id) : await update(row.id)
+		const result = await askToReloadAfter(() => withRequirements(() => (row.source === 'registry' ? updateFromRegistry(row.id) : update(row.id))))
 		if (result.ok) {
 			await showSuccessToast('settings.mods.updateSuccess', { id: t(row.name) })
-		} else {
+		} else if (!result.cancelled) {
 			await showErrorToast('settings.mods.errors.action', { error: result.error })
 		}
 	} finally {
@@ -120,7 +122,8 @@ async function removeMod(row: ModRow) {
 	if (
 		!(await confirmRemoveMod(
 			t(row.name),
-			usedBy.map(character => character.name)
+			usedBy.map(character => character.name),
+			await dependentsNote(row.id)
 		))
 	) {
 		return
@@ -128,7 +131,10 @@ async function removeMod(row: ModRow) {
 
 	busyId.value = row.id
 	try {
-		const result = await remove(row.id)
+		const result = await askToReloadAfter(async () => {
+			await turnOffDependents(row.id)
+			return remove(row.id)
+		})
 		if (!result.ok) {
 			await showErrorToast('settings.mods.errors.action', { error: result.error })
 			return
@@ -167,47 +173,47 @@ async function removeMod(row: ModRow) {
 				<ion-badge :color="row.status === 'loaded' ? 'success' : row.status === 'errored' ? 'danger' : 'medium'">
 					{{ $t(`settings.mods.status.${row.status}`) }}
 				</ion-badge>
+				<ion-buttons class="mt-2 -ms-2 flex-wrap">
+					<ion-button
+						v-if="row.status === 'errored'"
+						data-testid="installed-mod-retry"
+						:disabled="busyId === row.id"
+						@click="retry(row)"
+					>
+						{{ $t('settings.mods.actions.retry') }}
+					</ion-button>
+					<ion-button
+						v-else
+						data-testid="installed-mod-enable-toggle"
+						:disabled="busyId === row.id"
+						@click="toggleEnabled(row)"
+					>
+						{{ $t(row.status === 'disabled' ? 'settings.mods.actions.enable' : 'settings.mods.actions.disable') }}
+					</ion-button>
+					<ion-button
+						v-if="row.updateAvailable"
+						data-testid="installed-mod-update"
+						:disabled="busyId === row.id"
+						@click="updateMod(row)"
+					>
+						<ion-spinner
+							v-if="updatingId === row.id"
+							name="crescent"
+							class="me-1 size-4"
+							aria-hidden="true"
+						/>
+						{{ $t(updatingId === row.id ? 'settings.mods.detail.updating' : 'settings.mods.actions.update') }}
+					</ion-button>
+					<ion-button
+						color="danger"
+						data-testid="installed-mod-remove"
+						:disabled="busyId === row.id"
+						@click="removeMod(row)"
+					>
+						{{ $t('settings.mods.actions.remove') }}
+					</ion-button>
+				</ion-buttons>
 			</ion-label>
-			<ion-buttons slot="end">
-				<ion-button
-					v-if="row.status === 'errored'"
-					data-testid="installed-mod-retry"
-					:disabled="busyId === row.id"
-					@click="retry(row)"
-				>
-					{{ $t('settings.mods.actions.retry') }}
-				</ion-button>
-				<ion-button
-					v-else
-					data-testid="installed-mod-enable-toggle"
-					:disabled="busyId === row.id"
-					@click="toggleEnabled(row)"
-				>
-					{{ $t(row.status === 'disabled' ? 'settings.mods.actions.enable' : 'settings.mods.actions.disable') }}
-				</ion-button>
-				<ion-button
-					v-if="row.updateAvailable"
-					data-testid="installed-mod-update"
-					:disabled="busyId === row.id"
-					@click="updateMod(row)"
-				>
-					<ion-spinner
-						v-if="updatingId === row.id"
-						name="crescent"
-						class="me-1 size-4"
-						aria-hidden="true"
-					/>
-					{{ $t(updatingId === row.id ? 'settings.mods.detail.updating' : 'settings.mods.actions.update') }}
-				</ion-button>
-				<ion-button
-					color="danger"
-					data-testid="installed-mod-remove"
-					:disabled="busyId === row.id"
-					@click="removeMod(row)"
-				>
-					{{ $t('settings.mods.actions.remove') }}
-				</ion-button>
-			</ion-buttons>
 		</ion-item>
 	</ion-list>
 	<ion-note

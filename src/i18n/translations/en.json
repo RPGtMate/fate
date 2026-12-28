@@ -50,6 +50,7 @@
 		"your-characters": "Your characters"
 	},
 	"common": {
+		"rules": "Rules",
 		"actions": {
 			"add": "Add",
 			"back": "Back",
@@ -196,7 +197,7 @@
 	},
 	"settings": {
 		"about-app": {
-			"author": "Author",
+			"author": "Original author",
 			"legal": {
 				"title": "Legal & Attribution"
 			},
@@ -210,7 +211,8 @@
 			},
 			"source-code": "Source code",
 			"title": "About the app",
-			"version": "Version"
+			"version": "Version",
+			"mod-author": "Modded by"
 		},
 		"developer": {
 			"debugInfo": {
@@ -225,6 +227,7 @@
 				"title": "Connect dev mod",
 				"urlPlaceholder": "http://192.168.1.20:5199"
 			},
+			"installFromFile": "Install from a file (.fatemod)",
 			"installFromUrl": {
 				"confirmMessage": "You are installing \"{id}\" from outside the reviewed registry. It will run with full access to the app and your character data. Type \"{id}\" or \"install\" to confirm.",
 				"confirmPlaceholder": "Type to confirm",
@@ -246,6 +249,14 @@
 		},
 		"language": "Language",
 		"mods": {
+			"needs": {
+				"off": "These mods need it and will be turned off too: {mods}",
+				"on": "It needs these mods, they will be turned on too: {mods}",
+				"get": "It needs these mods, they will be installed too: {mods}",
+				"back": "These mods depend on it and are off. Turn them on too? {mods}"
+			},
+			"extensions": "Extensions",
+			"moreRules": "More rules: in the mod store",
 			"actions": {
 				"disable": "Disable",
 				"enable": "Enable",

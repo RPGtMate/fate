@@ -13,15 +13,16 @@ import { markModReloadRequired } from '@/mods/reloadState'
 import { uninstallModule } from '@/modules/utils/uninstallModules'
 import { buildStaticContext } from '@/modules/utils/buildStaticContext'
 import { deleteExtensionStore } from '@/extensions/store'
-import { missingRequirements } from '@/extensions/requirements'
+import { manifestOf, missingRequirements } from '@/extensions/requirements'
 import { safeClone } from '@/utils/helpers/clone'
 import { constants, templates } from '@/utils/config'
 import type { Character, FateContext } from '@/types'
 import { deleteModData, type FateModuleManifest } from '@fate-app/mod-types'
 
-/** `needs`: it failed only because these mods are missing. */
-export type InstallOutcome = { ok: true; manifest: FateModuleManifest } | { ok: false; error: string; needs?: string[] }
-export type SimpleOutcome = { ok: true } | { ok: false; error: string }
+/** `needs`: it failed only because these mods are missing or off. */
+export type InstallOutcome = { ok: true; manifest: FateModuleManifest } | { ok: false; error: string; needs?: string[]; cancelled?: boolean }
+/** `cancelled`: the user said no to a question; nothing to tell. */
+export type SimpleOutcome = { ok: true } | { ok: false; error: string; needs?: string[]; cancelled?: boolean }
 export type RemoveOutcome = { ok: true; uninstallFailures?: string[] } | { ok: false; reason: 'error'; error: string }
 
 function emptyFateContext(): FateContext {
@@ -48,7 +49,8 @@ export interface FetchedModFiles {
 export type FetchResult<T> = { ok: true; data: T } | { ok: false; error: string; needs?: string[] }
 
 /** Exported for reuse by devMode.ts, which needs the same fetch logic tagged `source: 'dev'` instead of persisted through installFromUrl's built-in/duplicate checks. */
-export async function fetchManifest(baseUrl: string): Promise<FetchResult<Record<string, unknown>>> {
+/** `checkNeeds`: off for a mod that stays turned off. */
+export async function fetchManifest(baseUrl: string, checkNeeds = true): Promise<FetchResult<Record<string, unknown>>> {
 	const url = baseUrl.replace(/\/+$/, '')
 	try {
 		const res = await fetch(`${url}/manifest.json`)
@@ -64,7 +66,7 @@ export async function fetchManifest(baseUrl: string): Promise<FetchResult<Record
 		if (!isValidModId(manifest.id)) {
 			return { ok: false, error: invalidModIdMessage(manifest.id) }
 		}
-		const missing = missingRequirements(manifest)
+		const missing = checkNeeds ? missingRequirements(manifest) : undefined
 		return missing ? { ok: false, ...missing } : { ok: true, data: manifest }
 	} catch (e) {
 		return { ok: false, error: `Could not fetch manifest: ${errorMessage(e)}` }
@@ -112,7 +114,7 @@ export async function fetchBundleAndTranslations(baseUrl: string, manifest: Reco
  * or loads anything.
  */
 export async function previewManifestId(baseUrl: string): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
-	const fetched = await fetchManifest(baseUrl)
+	const fetched = await fetchManifest(baseUrl, false)
 	return fetched.ok ? { ok: true, id: fetched.data.id as string } : { ok: false, error: fetched.error }
 }
 
@@ -125,7 +127,7 @@ export async function previewManifestId(baseUrl: string): Promise<{ ok: true; id
 export async function installFromUrl(baseUrl: string): Promise<InstallOutcome> {
 	const fetchedManifest = await fetchManifest(baseUrl)
 	if (!fetchedManifest.ok) {
-		return { ok: false, error: fetchedManifest.error }
+		return fetchedManifest
 	}
 
 	const id = fetchedManifest.data.id as string
@@ -193,9 +195,9 @@ export async function update(id: string, baseUrl?: string): Promise<InstallOutco
 	}
 
 	const url = baseUrl ?? existingRow.sourceUrl
-	const fetchedManifest = await fetchManifest(url)
+	const fetchedManifest = await fetchManifest(url, existingRow.enabled)
 	if (!fetchedManifest.ok) {
-		return { ok: false, error: fetchedManifest.error }
+		return fetchedManifest
 	}
 	if (fetchedManifest.data.id !== id) {
 		return { ok: false, error: `fetched manifest id "${String(fetchedManifest.data.id)}" does not match installed id "${id}"` }
@@ -228,11 +230,66 @@ export async function update(id: string, baseUrl?: string): Promise<InstallOutco
 	try {
 		const manifest = await loadExternalMod(row)
 		await modsService.put(row)
-		ModRegistry.register({ manifest, source: row.source, status: 'loaded' })
+		ModRegistry.register({ manifest, source: row.source, status: row.enabled ? 'loaded' : 'disabled' })
 		markModReloadRequired()
 		return { ok: true, manifest }
 	} catch (e) {
 		return { ok: false, error: `Update failed to load — keeping the previously installed version: ${errorMessage(e)}` }
+	}
+}
+
+/** A mod as one file: { manifest, bundle, translations }. Installs it, or replaces the installed copy of the same mod. */
+export type ModFile = { manifest: Record<string, unknown>; bundle: string; translations: Record<string, unknown> }
+
+export function readModFile(text: string): FetchResult<ModFile> {
+	try {
+		const file = JSON.parse(text) as ModFile
+		if (typeof file.manifest?.id !== 'string' || typeof file.manifest.version !== 'string' || typeof file.bundle !== 'string') {
+			return { ok: false, error: 'this file is not a mod' }
+		}
+		if (!isValidModId(file.manifest.id)) return { ok: false, error: invalidModIdMessage(file.manifest.id) }
+		return { ok: true, data: file }
+	} catch {
+		return { ok: false, error: 'this file is not a mod' }
+	}
+}
+
+export async function installFromFile(file: ModFile): Promise<InstallOutcome> {
+	const id = file.manifest.id as string
+	const version = file.manifest.version as string
+	if (ModRegistry.get(id)?.source === 'builtin') {
+		return { ok: false, error: `"${id}" conflicts with a built-in mod` }
+	}
+	if (await isBlockedVersion(id, version)) {
+		return { ok: false, error: blockedError(id, version) }
+	}
+	const missing = missingRequirements(file.manifest)
+	if (missing) {
+		return { ok: false, ...missing }
+	}
+	const old = await modsService.get(id)
+	const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(file.bundle))
+	const row: StoredMod = {
+		id,
+		version,
+		source: 'url',
+		enabled: true,
+		manifestJson: JSON.stringify(file.manifest),
+		bundleCode: file.bundle,
+		translationsJson: JSON.stringify(file.translations ?? {}),
+		sha256: [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join(''),
+		sourceUrl: old?.sourceUrl ?? '',
+		installedAt: old?.installedAt ?? Date.now(),
+		updatedAt: Date.now()
+	}
+	try {
+		const manifest = await loadExternalMod(row)
+		await modsService.put(row)
+		ModRegistry.register({ manifest, source: 'url', status: 'loaded' })
+		markModReloadRequired()
+		return { ok: true, manifest }
+	} catch (e) {
+		return { ok: false, error: errorMessage(e) }
 	}
 }
 
@@ -316,6 +373,11 @@ export async function setEnabled(id: string, enabled: boolean): Promise<SimpleOu
 	// refuses a blocked version, and the rewritten row carries no flag.
 	if (enabled && (row.blocked || isSeedBlocked(id, row.version))) {
 		return { ok: false, error: `"${id}"@${row.version} is blocked and cannot be enabled — update it instead` }
+	}
+
+	const missing = enabled ? missingRequirements(manifestOf(row)) : undefined
+	if (missing) {
+		return { ok: false, ...missing }
 	}
 
 	await modsService.setEnabled(id, enabled)
@@ -440,7 +502,7 @@ async function verifyFileHash(url: string, expected: RegistryFileEntry | undefin
 	return { ok: true }
 }
 
-async function fetchRegistryRelease(entry: RegistryModEntry, release: RegistryReleaseEntry): Promise<FetchResult<FetchedModFiles>> {
+async function fetchRegistryRelease(entry: RegistryModEntry, release: RegistryReleaseEntry, checkNeeds = true): Promise<FetchResult<FetchedModFiles>> {
 	const { getRegistryBase } = useRegistryBase()
 	const registryBase = getRegistryBase()
 	const versionBaseUrl = `${registryBase}/mods/${entry.id}/${release.version}`
@@ -451,7 +513,7 @@ async function fetchRegistryRelease(entry: RegistryModEntry, release: RegistryRe
 		return manifestHashResult
 	}
 
-	const fetchedManifest = await fetchManifest(versionBaseUrl)
+	const fetchedManifest = await fetchManifest(versionBaseUrl, checkNeeds)
 	if (!fetchedManifest.ok) {
 		return fetchedManifest
 	}
@@ -568,7 +630,7 @@ export async function changeRegistryVersion(id: string, version?: string): Promi
 		return { ok: false, error: `"${id}"@${selectedVersion} is not compatible with this app version` }
 	}
 
-	const fetched = await fetchRegistryRelease(entry, release)
+	const fetched = await fetchRegistryRelease(entry, release, existingRow.enabled)
 	if (!fetched.ok) {
 		return fetched
 	}
@@ -590,7 +652,7 @@ export async function changeRegistryVersion(id: string, version?: string): Promi
 	try {
 		const manifest = await loadExternalMod(row)
 		await modsService.put(row)
-		ModRegistry.register({ manifest, source: row.source, status: 'loaded' })
+		ModRegistry.register({ manifest, source: row.source, status: row.enabled ? 'loaded' : 'disabled' })
 		markModReloadRequired()
 		return { ok: true, manifest }
 	} catch (e) {

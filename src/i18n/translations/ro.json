@@ -50,6 +50,7 @@
 		"your-characters": "Personajele tale"
 	},
 	"common": {
+		"rules": "Reguli",
 		"actions": {
 			"add": "Adaugă",
 			"back": "Înapoi",
@@ -247,6 +248,14 @@
 		},
 		"language": "Limbă",
 		"mods": {
+			"needs": {
+				"off": "Vom dezactiva și tot ce depinde de acest mod: {mods}",
+				"on": "Vom activa și tot ce îi trebuie acestui mod: {mods}",
+				"get": "Vom instala și tot ce îi trebuie acestui mod: {mods}",
+				"back": "Vrei să activezi și ce depinde de acest mod? {mods}"
+			},
+			"extensions": "Extensii",
+			"moreRules": "Mai multe reguli: în magazinul de mod-uri",
 			"actions": {
 				"disable": "Dezactivează",
 				"enable": "Activează",

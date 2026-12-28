@@ -6,6 +6,8 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import androidx.core.splashscreen.SplashScreen;
 import com.getcapacitor.BridgeActivity;
+import com.sonder.fate_core.ai.LocalAiPlugin;
+import com.sonder.fate_core.nearby.NearbyPlugin;
 import java.io.File;
 
 public class MainActivity extends BridgeActivity {
@@ -15,6 +17,8 @@ public class MainActivity extends BridgeActivity {
         purgeWebViewServiceWorkers();
         SplashScreen.installSplashScreen(this);
         registerPlugin(WindowBackgroundPlugin.class);
+        registerPlugin(NearbyPlugin.class);
+        registerPlugin(LocalAiPlugin.class);
         super.onCreate(savedInstanceState);
         disableWebViewHttpCache();
 

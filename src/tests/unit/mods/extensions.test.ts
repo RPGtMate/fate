@@ -151,7 +151,7 @@ describe('what an extension needs', () => {
 		const needs = (dependencies: Record<string, string>, capabilities = ['extension']) => missingRequirements({ capabilities, dependencies })?.needs
 		expect(needs({ 'author@ai': '^1.0.0' })).toBeUndefined()
 		expect(needs({ 'author@ai': '^2.0.0', 'author@off': '*', 'author@none': '*' })).toEqual(['author@ai', 'author@off', 'author@none'])
-		expect(needs({ 'author@none': '*' }, ['sheetComponents'])).toBeUndefined()
+		expect(needs({ 'author@none': '*' }, ['sheetComponents'])).toEqual(['author@none'])
 	})
 
 	it('can also be an ordinary mod, and a failure is shown in the list of mods', async () => {

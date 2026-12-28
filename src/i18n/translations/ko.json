@@ -50,6 +50,7 @@
 		"your-characters": "당신의 캐릭터"
 	},
 	"common": {
+		"rules": "규칙",
 		"actions": {
 			"add": "추가",
 			"back": "뒤로",
@@ -247,6 +248,14 @@
 		},
 		"language": "언어",
 		"mods": {
+			"needs": {
+				"off": "이 모드에 의존하는 모드도 함께 비활성화됩니다: {mods}",
+				"on": "이 모드에 필요한 모드도 함께 활성화됩니다: {mods}",
+				"get": "이 모드에 필요한 모드도 함께 설치됩니다: {mods}",
+				"back": "이 모드가 필요한 모드도 켤까요? {mods}"
+			},
+			"extensions": "확장 기능",
+			"moreRules": "다른 규칙은 모드 스토어에서",
 			"actions": {
 				"disable": "비활성화",
 				"enable": "활성화",

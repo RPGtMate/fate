@@ -50,6 +50,7 @@
 		"your-characters": "你的角色"
 	},
 	"common": {
+		"rules": "规则",
 		"actions": {
 			"add": "添加",
 			"back": "返回",
@@ -247,6 +248,14 @@
 		},
 		"language": "语言",
 		"mods": {
+			"needs": {
+				"off": "依赖此模组的模组也将停用：{mods}",
+				"on": "此模组所需的模组也将启用：{mods}",
+				"get": "此模组所需的模组也将安装：{mods}",
+				"back": "也要启用依赖此模组的模组吗？ {mods}"
+			},
+			"extensions": "扩展功能",
+			"moreRules": "更多规则：前往模组商店",
 			"actions": {
 				"disable": "禁用",
 				"enable": "启用",

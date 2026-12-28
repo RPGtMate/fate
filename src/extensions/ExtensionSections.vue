@@ -3,7 +3,7 @@ import type { Character } from '@/types'
 import { useExtensionPages } from '.'
 import ExtensionSection from './ExtensionSection.vue'
 
-/** The `sheet` places of all extensions, at the end of the open character's sheet. */
+/** The `sheet` places of all extensions, under the name on the open character's sheet. */
 const character = defineModel<Character>({ required: true })
 const sections = useExtensionPages('sheet')
 </script>

@@ -13,14 +13,16 @@ export async function confirmRemove(name?: string): Promise<boolean> {
 	return value
 }
 
-/** Ionic confirm for uninstalling a stored mod. Names characters that still reference it. */
-export async function confirmRemoveMod(name: string, characterNames: string[]): Promise<boolean> {
+/** Ionic confirm for uninstalling a stored mod. Names characters that still reference it; `note` is about other mods. */
+export async function confirmRemoveMod(name: string, characterNames: string[], note?: string): Promise<boolean> {
 	const inUse = characterNames.length > 0
 	const parts = [t('common.messages.remove-named', { value: name })]
 	if (inUse) {
 		parts.push(t('settings.mods.removeConfirm.inUse', { characters: characterNames.join(', ') }))
 		parts.push(t('settings.mods.removeConfirm.willUninstall'))
 	}
+
+	if (note) parts.push(note)
 
 	let confirmed = false
 	const alert = await alertController.create({

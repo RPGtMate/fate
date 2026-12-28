@@ -50,6 +50,7 @@
 		"your-characters": "Vaše postavy"
 	},
 	"common": {
+		"rules": "Pravidla",
 		"actions": {
 			"add": "Přidat",
 			"back": "Zpět",
@@ -247,6 +248,14 @@
 		},
 		"language": "Jazyk",
 		"mods": {
+			"needs": {
+				"off": "Vypneme i vše, co závisí na tomto modu: {mods}",
+				"on": "Zapneme i vše, co tento mod potřebuje: {mods}",
+				"get": "Nainstalujeme i vše, co tento mod potřebuje: {mods}",
+				"back": "Zapnout i to, co závisí na tomto modu? {mods}"
+			},
+			"extensions": "Rozšíření",
+			"moreRules": "Další pravidla: v obchodě s mody",
 			"actions": {
 				"disable": "Deaktivovat",
 				"enable": "Aktivovat",

@@ -202,7 +202,7 @@ export default defineFateMod({
 - `tab` adds a button to the bottom bar, before Settings; `settings` adds a line to the settings list. Such a page is rendered inside the
   host's `<ion-page>`, stays alive while other pages are open, and gets the prop `active` (is it on the screen). Ionic's own page hooks
   (`onIonViewDidEnter`…) do not reach it.
-- `sheet` adds a section at the end of the open character's sheet, with `v-model` for the character (render contract below).
+- `sheet` adds a section under the name on the open character's sheet, with `v-model` for the character (render contract below).
 - Nothing is rendered before `setup` has finished. An error in `setup` or while drawing turns off this extension; the rest of the app goes on.
 - `host` (type `FateExtensionHost`, every method is described in `packages/mod-types/src/extension.ts`):
   - `store`: `get(key)`, `set(entries)`: own storage on this device, all entries or none; deleted together with the mod.

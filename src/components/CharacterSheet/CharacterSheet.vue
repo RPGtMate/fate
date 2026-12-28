@@ -26,13 +26,13 @@ const components = computed<FateModuleComponent[]>(() => fate.getModuleComponent
 		class="flex flex-col p-2 gap-8"
 	>
 		<CharacterIdentity v-model="character" />
+		<ExtensionSections v-model="character" />
 		<component
 			:is="component.component"
 			v-for="component in components"
 			:key="component"
 			v-model="character"
 		/>
-		<ExtensionSections v-model="character" />
 	</div>
 	<ion-label
 		v-else-if="isLoaded && fate.isReady"

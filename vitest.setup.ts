@@ -5,6 +5,7 @@ import 'fake-indexeddb/auto'
 vi.mock('@/i18n', () => ({
 	default: {
 		global: {
+			locale: { value: 'en' },
 			t: (key: string, params?: Record<string, unknown>) => {
 				if (params) {
 					return `${key}: ${JSON.stringify(params)}`

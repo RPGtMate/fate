@@ -50,6 +50,7 @@
 		"your-characters": "あなたのキャラクター"
 	},
 	"common": {
+		"rules": "ルール",
 		"actions": {
 			"add": "追加",
 			"back": "戻る",
@@ -247,6 +248,14 @@
 		},
 		"language": "言語",
 		"mods": {
+			"needs": {
+				"off": "このMODに依存するMODも無効になります：{mods}",
+				"on": "このMODに必要なMODも有効になります：{mods}",
+				"get": "このMODに必要なMODもインストールされます：{mods}",
+				"back": "このMODを必要とするMODも有効にしますか？ {mods}"
+			},
+			"extensions": "拡張機能",
+			"moreRules": "ほかのルールはモッドストアで",
 			"actions": {
 				"disable": "無効化",
 				"enable": "有効化",

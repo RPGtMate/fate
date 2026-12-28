@@ -25,6 +25,8 @@ export interface RegistryModEntry extends FateModuleManifest {
 	publishedAt: string
 	files: Record<string, RegistryFileEntry>
 	readmeUrl?: string
+	/** Set for what lies in the folder `extensions/` of the registry; everything else is a mod. */
+	kind?: 'extension'
 	versions: string[]
 	/** Missing only in legacy schema-v1 caches, where the latest release remains available through `files`. */
 	releases?: Record<string, RegistryReleaseEntry>
