@@ -197,7 +197,7 @@
 	},
 	"settings": {
 		"about-app": {
-			"author": "Original author",
+			"author": "Author",
 			"legal": {
 				"title": "Legal & Attribution"
 			},
@@ -211,8 +211,7 @@
 			},
 			"source-code": "Source code",
 			"title": "About the app",
-			"version": "Version",
-			"mod-author": "Modded by"
+			"version": "Version"
 		},
 		"developer": {
 			"debugInfo": {

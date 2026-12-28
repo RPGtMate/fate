@@ -198,7 +198,7 @@
 	},
 	"settings": {
 		"about-app": {
-			"author": "Автор оригинала",
+			"author": "Автор",
 			"legal": {
 				"title": "Правовая информация и атрибуция"
 			},
@@ -212,8 +212,7 @@
 			},
 			"source-code": "Исходный код",
 			"title": "О приложении",
-			"version": "Версия",
-			"mod-author": "Модификация"
+			"version": "Версия"
 		},
 		"developer": {
 			"debugInfo": {

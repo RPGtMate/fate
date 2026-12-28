@@ -10,7 +10,6 @@ import { setupServiceWorker } from '@/utils/helpers/serviceWorker'
 import { showErrorToast } from '@/utils/helpers/toast'
 import { initMods } from '@/mods/loader'
 import { settleRequirements } from '@/extensions/withRequirements'
-import { installWanted, leaveBundledMods } from '@/mods/fromBundled'
 import { refreshIndex } from '@/mods/registryClient'
 import { applyPersistedSkin } from '@/composables/useSkins'
 import { installFateSDK } from '@/mods/sdk'
@@ -86,7 +85,7 @@ window.addEventListener('unhandledrejection', event => {
 // but `.finally` here is the last line of defense: even a catastrophic loader
 // failure must still mount the app with built-ins only (README.md cross-phase
 // rules 2 and 3).
-leaveBundledMods().then(settleRequirements).then(initMods).finally(() => {
+settleRequirements().then(initMods).finally(() => {
 	applyPersistedSkin()
 	registerExtensions()
 	router.isReady().then(() => {
@@ -95,5 +94,5 @@ leaveBundledMods().then(settleRequirements).then(initMods).finally(() => {
 	})
 	// Registry index refresh is a pure background concern — never awaited,
 	// never blocks boot. refreshIndex() itself never throws.
-	void refreshIndex().then(installWanted)
+	refreshIndex()
 })

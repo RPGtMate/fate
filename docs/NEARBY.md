@@ -1,6 +1,6 @@
 # The native part for phones nearby
 
-`android/app/src/main/java/com/sonder/fate_core/nearby/`, a Capacitor plugin with the name `Nearby`. An extension gets it with `host.native('Nearby')`; it is undefined on the web, on an iPhone and in an app without this part. `src/net/plugin.ts` of the extension [`rpgtmate@multiplayer`](https://github.com/RPGtMate/fate-mods/tree/main/extensions/rpgtmate@multiplayer) has its types and is the only code that uses it.
+`android/app/src/main/java/com/sonder/fate_core/nearby/`, a Capacitor plugin with the name `Nearby`. An extension gets it with `host.native('Nearby')`; it is undefined on the web, on an iPhone and in an app without this part. `src/net/plugin.ts` of the extension [`rpgtmate@multiplayer`](https://github.com/Stanislavsonder/fate-mods/tree/main/extensions/rpgtmate@multiplayer) has its types and is the only code that uses it.
 
 - `start({ medium, name, visible })`, `stop({ medium })`, `connect({ medium, id })`, `accept({ medium, id })`, `reject({ medium, id })`, `disconnect({ medium, id })`, with `medium` `wifi` or `bluetooth`.
 - `send({ medium, id, text })`: up to 24 KB. Check what comes in: it was written by another phone.

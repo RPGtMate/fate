@@ -5,7 +5,6 @@ import { Directory, Encoding, Filesystem } from '@capacitor/filesystem'
 import { Share } from '@capacitor/share'
 import { isWeb } from '@/utils/helpers/platform'
 import { clone } from '@/utils/helpers/clone'
-import { modernize } from '@/mods/rules/modernize'
 import { showSuccessToast, showErrorToast } from '@/utils/helpers/toast'
 
 class CharacterService {
@@ -126,7 +125,7 @@ class CharacterService {
 			const reader = new FileReader()
 			reader.onload = () => {
 				try {
-					const character = modernize(JSON.parse(reader.result as string))
+					const character = JSON.parse(reader.result as string)
 					if (this.#validateCharacter(character)) {
 						showSuccessToast('character.import.success')
 						resolve(character as Character)
@@ -162,7 +161,7 @@ class CharacterService {
 			const reader = new FileReader()
 			reader.onload = () => {
 				try {
-					const { _modules: modules } = modernize({ _modules: JSON.parse(reader.result as string) })
+					const modules = JSON.parse(reader.result as string)
 					if (this.#validateModules(modules)) {
 						showSuccessToast('modules.import.success')
 						resolve(modules as CharacterModules)

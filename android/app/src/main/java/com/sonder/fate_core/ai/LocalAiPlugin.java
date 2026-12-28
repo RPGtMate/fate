@@ -1,7 +1,6 @@
 package com.sonder.fate_core.ai;
 
 import android.app.ActivityManager;
-import android.app.DownloadManager;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build;
@@ -83,7 +82,6 @@ public class LocalAiPlugin extends Plugin {
             return;
         }
         String name = file.getName(), state = "none", wait = "", reason = "";
-        leaveOld(file);
         if (prefs().getBoolean("ok:" + name, false) && file.exists()) state = "ready";
         else if (ModelDownload.isWanted(getContext(), name)) {
             // It may have been stopped together with the app.
@@ -112,7 +110,6 @@ public class LocalAiPlugin extends Plugin {
             call.reject("bad download");
             return;
         }
-        leaveOld(file);
         if (!hash.equals(prefs().getString("hash:" + file.getName(), hash))) ModelDownload.partOf(file).delete();
         file.delete();
         prefs().edit().remove("ok:" + file.getName()).commit();
@@ -130,23 +127,11 @@ public class LocalAiPlugin extends Plugin {
         ModelDownload.unwant(getContext(), file.getName());
         work.execute(() -> {
             if (loaded.equals(file.getName())) unload();
-            leaveOld(file);
             file.delete();
             ModelDownload.partOf(file).delete();
             prefs().edit().remove("ok:" + file.getName()).commit();
             call.resolve();
         });
-    }
-
-    /** Up to version table.15 the download manager of Android did this. It could stand still or begin again, so its unfinished downloads are dropped. */
-    private synchronized void leaveOld(File file) {
-        String key = "id:" + file.getName();
-        long id = prefs().getLong(key, -1);
-        if (id < 0) return;
-        prefs().edit().remove(key).commit();
-        if (prefs().getBoolean("ok:" + file.getName(), false)) return;
-        ((DownloadManager) getContext().getSystemService(Context.DOWNLOAD_SERVICE)).remove(id);
-        file.delete();
     }
 
     /** `system`, `prompt`, `schema` (JSON Schema as text; the answer always fits it), `maxTokens`, `temperature`. */

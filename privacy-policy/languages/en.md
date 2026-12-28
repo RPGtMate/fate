@@ -44,9 +44,7 @@ We may update this Privacy Policy from time to time. Significant changes will be
 
 If you have any questions or concerns about this Privacy Policy, please contact us at:
 
-**Original version** (Assistant for Fate) — Stanislav Sonder: [stanislavsonder@gmail.com](mailto:stanislavsonder@gmail.com)
-
-**This modification** (Fate Table) — RPGtMate: [the RPGtMate page on GitHub](https://github.com/RPGtMate/fate/issues)
+**Email:** [stanislavsonder@gmail.com](mailto:stanislavsonder@gmail.com)
 
 ## 9. Acceptance of Terms
 

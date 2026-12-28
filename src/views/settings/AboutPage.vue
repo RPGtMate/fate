@@ -4,17 +4,13 @@ import { version, author } from '@/../package.json'
 import { openOutline } from 'ionicons/icons'
 import { isIos } from '@/utils/helpers/platform'
 import { ROUTES } from '@/router'
-import { onMounted, ref } from 'vue'
-import { Capacitor } from '@capacitor/core'
-import { App as CapApp } from '@capacitor/app'
 
 const ABOUT_APP = {
 	version,
 	author: author.name,
-	modAuthor: 'RPGtMate',
 	github: {
 		title: 'GitHub',
-		url: 'https://github.com/RPGtMate/fate'
+		url: 'https://github.com/Stanislavsonder/fate'
 	},
 	license: {
 		title: 'MIT License',
@@ -27,11 +23,6 @@ const ABOUT_APP = {
 		url: ROUTES.SETTINGS_LEGAL
 	}
 }
-/** On a phone the version of the installed file, such as 2.0.1-table.15. */
-const installed = ref<string>(version)
-onMounted(async () => {
-	if (Capacitor.isNativePlatform()) installed.value = (await CapApp.getInfo()).version
-})
 </script>
 
 <template>
@@ -56,7 +47,7 @@ onMounted(async () => {
 					<ion-note
 						slot="end"
 						class="text-sm self-center"
-						>{{ installed }}</ion-note
+						>{{ ABOUT_APP.version }}</ion-note
 					>
 				</ion-item>
 				<ion-item>
@@ -67,14 +58,6 @@ onMounted(async () => {
 					>
 						{{ ABOUT_APP.author }}
 					</ion-note>
-				</ion-item>
-				<ion-item :detail="false">
-					<ion-label>{{ $t('settings.about-app.mod-author') }}</ion-label>
-					<ion-note
-						slot="end"
-						class="text-sm self-center"
-						>{{ ABOUT_APP.modAuthor }}</ion-note
-					>
 				</ion-item>
 				<ion-item
 					:router-link="ABOUT_APP.privacyPolicy.url"

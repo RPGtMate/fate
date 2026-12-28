@@ -44,9 +44,7 @@
 
 Если у вас есть вопросы или сомнения относительно данной Политики конфиденциальности, свяжитесь с нами по адресу:
 
-**Оригинальная версия** (Assistant for Fate) — Станислав: [stanislavsonder@gmail.com](mailto:stanislavsonder@gmail.com)
-
-**Данная модификация** (Fate Table) — RPGtMate: [страница RPGtMate на GitHub](https://github.com/RPGtMate/fate/issues)
+**Электронная почта:** [stanislavsonder@gmail.com](mailto:stanislavsonder@gmail.com)
 
 ## 9. Принятие условий
 

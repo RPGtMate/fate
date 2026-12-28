@@ -39,7 +39,7 @@ export function dependentsOf(id: string, rows: StoredMod[]): StoredMod[] {
 	return [...found.values()].reverse()
 }
 
-/** The mods that are on although one they need is installed and off. This could happen up to version table.16. */
+/** The mods that are on although one they need is installed and off. */
 export function leftWithoutRequirements(rows: StoredMod[]): StoredMod[] {
 	const off = rows.filter(row => !row.enabled)
 	return rows.filter(row => row.enabled && off.some(one => dependentsOf(one.id, rows).includes(row)))

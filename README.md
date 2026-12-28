@@ -1,20 +1,3 @@
-# Fate Table
-
-A version of [Assistant for Fate](https://github.com/Stanislavsonder/fate) by Stanislav Sonder with **extensions**: mods that
-add to the app itself. It is installed next to the original app and does not replace it.
-
-- **Download for Android:** the file `.apk` in [Releases](https://github.com/RPGtMate/fate/releases) (64-bit phones). Direct link: [table.17](https://github.com/RPGtMate/fate/raw/apk/fate-table-2.0.1-table.17.apk).
-- **Inside the app:** Fate Core only. Everything else is in its Mod Store (Settings → Mods) and comes from [RPGtMate/fate-mods](https://github.com/RPGtMate/fate-mods):
-  - *extensions*: multiplayer on several phones over Wi-Fi or Bluetooth without a server, and AI support;
-  - *mods*: Fate Accelerated, Fate Condensed, approaches, a library of aspects and stunts, AI on the phone or by your own key, and the original mods.
-- **What is different in the code:** the extension mechanism ([docs/MOD_API.md](./docs/MOD_API.md), 2c), two native Android parts that extensions use
-  ([phones nearby](./docs/NEARBY.md) and a language model on the phone), and a choice of rules for a character.
-- **Another registry:** one line in [`.env`](./.env). Without it the app uses the registry of the original.
-
-The rest of this file is about the original app.
-
----
-
 # Assistant for Fate
 
 A free, open-source digital character sheet, 3D dice roller and pluggable module system for the
