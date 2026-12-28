@@ -59,9 +59,9 @@ could set them would be choosing its own identity after the checks had already
 passed. Any other extra key on your default export is simply yours — the host
 ignores it.
 
-Capability sections (`components`, `dice`, `theme`) may only appear when your
+Capability sections (`components`, `dice`, `theme`, `extension`) may only appear when your
 manifest declares the matching capability (`sheetComponents`, `dice`,
-`theme`). Every section that is present is validated, and a section without its
+`theme`, `extension`). Every section that is present is validated, and a section without its
 capability is refused: the loader prepares the SDK per capability before
 importing your bundle, so an undeclared section would either fail or be ignored
 silently.
@@ -393,7 +393,7 @@ without executing a single line of your code.
   Vue/Ionic major upgrade the host takes, since that changes what
   `FateSDK.vue`/`FateSDK.ionicVue` actually expose.
 
-Current: `SDK_VERSION = '3.0.0'`. The 3.0 major (before the Mod Store's public
+Current: `SDK_VERSION = '3.1.0'` (3.1 added extensions, §2c). The 3.0 major (before the Mod Store's public
 release) made `sdk` and `capabilities` mandatory, re-checks `appVersion` at
 load, takes the mod id in `getModData`/`setModData` (and adds
 `deleteModData`), moves mod translations under `mods.<id>`, and removes the
