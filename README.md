@@ -3,7 +3,7 @@
 A version of [Assistant for Fate](https://github.com/Stanislavsonder/fate) by Stanislav Sonder with **extensions**: mods that
 add to the app itself. It is installed next to the original app and does not replace it.
 
-- **Download for Android:** the file `.apk` in [Releases](https://github.com/RPGtMate/fate/releases) (64-bit phones).
+- **Download for Android:** the file `.apk` in [Releases](https://github.com/RPGtMate/fate/releases) (64-bit phones). Direct link: [table.17](https://github.com/RPGtMate/fate/raw/apk/fate-table-2.0.1-table.17.apk).
 - **Inside the app:** Fate Core only. Everything else is in its Mod Store (Settings → Mods) and comes from [RPGtMate/fate-mods](https://github.com/RPGtMate/fate-mods):
   - *extensions*: multiplayer on several phones over Wi-Fi or Bluetooth without a server, and AI support;
   - *mods*: Fate Accelerated, Fate Condensed, approaches, a library of aspects and stunts, AI on the phone or by your own key, and the original mods.
