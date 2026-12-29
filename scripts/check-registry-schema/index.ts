@@ -13,7 +13,9 @@
 import fs from 'fs'
 import path from 'path'
 
-const CANONICAL_URL = 'https://raw.githubusercontent.com/Stanislavsonder/fate-mods/main/registry.schema.json'
+/** On GitHub, a fork is compared with the fate-mods of the same owner. */
+const REGISTRY = `${process.env.GITHUB_REPOSITORY_OWNER ?? 'Stanislavsonder'}/fate-mods`
+const CANONICAL_URL = `https://raw.githubusercontent.com/${REGISTRY}/main/registry.schema.json`
 const VENDORED_PATH = path.join(process.cwd(), 'packages', 'mod-types', 'registry.schema.json')
 
 async function main(): Promise<void> {
@@ -33,7 +35,7 @@ async function main(): Promise<void> {
 		console.error(
 			[
 				'packages/mod-types/registry.schema.json has drifted from the canonical copy in',
-				'https://github.com/Stanislavsonder/fate-mods (registry.schema.json on main).',
+				`https://github.com/${REGISTRY} (registry.schema.json on main).`,
 				'Update the vendored copy to match, or update the canonical copy first if this change is intentional.'
 			].join(' ')
 		)
