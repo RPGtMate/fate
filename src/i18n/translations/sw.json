@@ -50,7 +50,6 @@
 		"your-characters": "Wahusika Wako"
 	},
 	"common": {
-		"rules": "Kanuni",
 		"actions": {
 			"add": "Ongeza",
 			"back": "Rudi",
@@ -79,6 +78,7 @@
 			"remove-named": "Je, una uhakika unataka kuiondoa \"{value}\"?"
 		},
 		"or": "au",
+		"rules": "Kanuni",
 		"state": {
 			"disabled": "Zimemalizika",
 			"enabled": "Imewashwa"
@@ -248,21 +248,14 @@
 		},
 		"language": "Lugha",
 		"mods": {
-			"needs": {
-				"off": "Pia tutazima chochote kinachotegemea mod hii: {mods}",
-				"on": "Pia tutawasha chochote kinachohitajika na mod hii: {mods}",
-				"get": "Pia tutasakinisha chochote kinachohitajika na mod hii: {mods}",
-				"back": "Ungependa pia kuwasha kila kitu kinachotegemea mod hii? {mods}"
-			},
-			"extensions": "Viendelezi",
-			"moreRules": "Kanuni zaidi: kwenye duka la modi",
 			"actions": {
 				"disable": "Zima",
 				"enable": "Washa",
 				"remove": "Ondoa",
 				"removeAnyway": "Ondoa hata hivyo",
 				"retry": "Jaribu tena",
-				"update": "Sasisha"
+				"update": "Sasisha",
+				"updateAll": "Sasisha zote ({count})"
 			},
 			"blocked": "\"{id}\" imezimwa — toleo hili limewekwa alama kuwa si salama. Angalia Duka la Modi kwa sasisho.",
 			"browse": {
@@ -297,7 +290,15 @@
 				"list": "Imeshindwa kupakia modi zilizosakinishwa. {error}",
 				"uninstallPartial": "Imeondolewa, lakini mod haikuweza kusafisha data yake kwa: {characters}"
 			},
+			"extensions": "Viendelezi",
 			"installSuccess": "\"{id}\" imesakinishwa",
+			"moreRules": "Kanuni zaidi: kwenye duka la modi",
+			"needs": {
+				"back": "Ungependa pia kuwasha kila kitu kinachotegemea mod hii? {mods}",
+				"get": "Pia tutasakinisha chochote kinachohitajika na mod hii: {mods}",
+				"off": "Pia tutazima chochote kinachotegemea mod hii: {mods}",
+				"on": "Pia tutawasha chochote kinachohitajika na mod hii: {mods}"
+			},
 			"reloadPrompt": {
 				"later": "Baadaye",
 				"message": "Mabadiliko ya mod yatatumika baada ya programu kuanzishwa upya.",
@@ -324,6 +325,7 @@
 				"installed": "Zilizosakinishwa"
 			},
 			"title": "Modi",
+			"updateAllSuccess": "Mods zilizosasishwa: {count}",
 			"updateSuccess": "\"{id}\" imesasishwa"
 		},
 		"theme": {

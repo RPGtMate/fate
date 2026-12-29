@@ -86,14 +86,17 @@ window.addEventListener('unhandledrejection', event => {
 // but `.finally` here is the last line of defense: even a catastrophic loader
 // failure must still mount the app with built-ins only (README.md cross-phase
 // rules 2 and 3).
-leaveBundledMods().then(settleRequirements).then(initMods).finally(() => {
-	applyPersistedSkin()
-	registerExtensions()
-	router.isReady().then(() => {
-		app.mount('#app')
-		void startExtensions()
+leaveBundledMods()
+	.then(settleRequirements)
+	.then(initMods)
+	.finally(() => {
+		applyPersistedSkin()
+		registerExtensions()
+		router.isReady().then(() => {
+			app.mount('#app')
+			void startExtensions()
+		})
+		// Registry index refresh is a pure background concern — never awaited,
+		// never blocks boot. refreshIndex() itself never throws.
+		void refreshIndex().then(installWanted)
 	})
-	// Registry index refresh is a pure background concern — never awaited,
-	// never blocks boot. refreshIndex() itself never throws.
-	void refreshIndex().then(installWanted)
-})

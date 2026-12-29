@@ -50,7 +50,6 @@
 		"your-characters": "Dine karakterer"
 	},
 	"common": {
-		"rules": "Regler",
 		"actions": {
 			"add": "Tilføj",
 			"back": "Tilbage",
@@ -79,6 +78,7 @@
 			"remove-named": "Er du sikker på, at du vil fjerne \"{value}\"?"
 		},
 		"or": "eller",
+		"rules": "Regler",
 		"state": {
 			"disabled": "Deaktiveret",
 			"enabled": "Aktiveret"
@@ -248,21 +248,14 @@
 		},
 		"language": "Sprog",
 		"mods": {
-			"needs": {
-				"off": "Vi slår også alt fra, der afhænger af dette mod: {mods}",
-				"on": "Vi slår også alt til, som dette mod kræver: {mods}",
-				"get": "Vi installerer også alt, som dette mod kræver: {mods}",
-				"back": "Vil du også aktivere det, der kræver denne mod? {mods}"
-			},
-			"extensions": "Udvidelser",
-			"moreRules": "Flere regler: i modbutikken",
 			"actions": {
 				"disable": "Deaktiver",
 				"enable": "Aktiver",
 				"remove": "Fjern",
 				"removeAnyway": "Fjern alligevel",
 				"retry": "Prøv igen",
-				"update": "Opdater"
+				"update": "Opdater",
+				"updateAll": "Opdater alle ({count})"
 			},
 			"blocked": "\"{id}\" blev deaktiveret — denne version er markeret som usikker. Tjek Mod Store for en opdatering.",
 			"browse": {
@@ -297,7 +290,15 @@
 				"list": "Kunne ikke indlæse installerede mods. {error}",
 				"uninstallPartial": "Fjernet, men modden kunne ikke rydde sine data op hos: {characters}"
 			},
+			"extensions": "Udvidelser",
 			"installSuccess": "\"{id}\" installeret",
+			"moreRules": "Flere regler: i modbutikken",
+			"needs": {
+				"back": "Vil du også aktivere det, der kræver denne mod? {mods}",
+				"get": "Vi installerer også alt, som dette mod kræver: {mods}",
+				"off": "Vi slår også alt fra, der afhænger af dette mod: {mods}",
+				"on": "Vi slår også alt til, som dette mod kræver: {mods}"
+			},
 			"reloadPrompt": {
 				"later": "Senere",
 				"message": "Ændringer af mods træder i kraft, når appen genstartes.",
@@ -324,6 +325,7 @@
 				"installed": "Installeret"
 			},
 			"title": "Mods",
+			"updateAllSuccess": "Opdaterede mods: {count}",
 			"updateSuccess": "\"{id}\" opdateret"
 		},
 		"theme": {

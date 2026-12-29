@@ -50,7 +50,6 @@
 		"your-characters": "Personajele tale"
 	},
 	"common": {
-		"rules": "Reguli",
 		"actions": {
 			"add": "Adaugă",
 			"back": "Înapoi",
@@ -79,6 +78,7 @@
 			"remove-named": "Ești sigur că vrei să elimini „{value}”?"
 		},
 		"or": "sau",
+		"rules": "Reguli",
 		"state": {
 			"disabled": "Dezactivat",
 			"enabled": "Activat"
@@ -248,21 +248,14 @@
 		},
 		"language": "Limbă",
 		"mods": {
-			"needs": {
-				"off": "Vom dezactiva și tot ce depinde de acest mod: {mods}",
-				"on": "Vom activa și tot ce îi trebuie acestui mod: {mods}",
-				"get": "Vom instala și tot ce îi trebuie acestui mod: {mods}",
-				"back": "Vrei să activezi și ce depinde de acest mod? {mods}"
-			},
-			"extensions": "Extensii",
-			"moreRules": "Mai multe reguli: în magazinul de mod-uri",
 			"actions": {
 				"disable": "Dezactivează",
 				"enable": "Activează",
 				"remove": "Elimină",
 				"removeAnyway": "Elimină oricum",
 				"retry": "Reîncearcă",
-				"update": "Actualizează"
+				"update": "Actualizează",
+				"updateAll": "Actualizează toate ({count})"
 			},
 			"blocked": "\"{id}\" a fost dezactivat — această versiune a fost marcată ca nesigură. Verifică Mod Store pentru o actualizare.",
 			"browse": {
@@ -297,7 +290,15 @@
 				"list": "Nu s-au putut încărca mod-urile instalate. {error}",
 				"uninstallPartial": "Eliminat, dar modul nu și-a putut curăța datele la: {characters}"
 			},
+			"extensions": "Extensii",
 			"installSuccess": "\"{id}\" instalat",
+			"moreRules": "Mai multe reguli: în magazinul de mod-uri",
+			"needs": {
+				"back": "Vrei să activezi și ce depinde de acest mod? {mods}",
+				"get": "Vom instala și tot ce îi trebuie acestui mod: {mods}",
+				"off": "Vom dezactiva și tot ce depinde de acest mod: {mods}",
+				"on": "Vom activa și tot ce îi trebuie acestui mod: {mods}"
+			},
 			"reloadPrompt": {
 				"later": "Mai târziu",
 				"message": "Modificările modurilor intră în vigoare după repornirea aplicației.",
@@ -324,6 +325,7 @@
 				"installed": "Instalate"
 			},
 			"title": "Mod-uri",
+			"updateAllSuccess": "Moduri actualizate: {count}",
 			"updateSuccess": "\"{id}\" actualizat"
 		},
 		"theme": {

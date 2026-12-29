@@ -50,7 +50,6 @@
 		"your-characters": "Vos personnages"
 	},
 	"common": {
-		"rules": "Règles",
 		"actions": {
 			"add": "Ajouter",
 			"back": "Retour",
@@ -79,6 +78,7 @@
 			"remove-named": "Êtes-vous sûr de vouloir supprimer \"{value}\" ?"
 		},
 		"or": "ou",
+		"rules": "Règles",
 		"state": {
 			"disabled": "Désactivé",
 			"enabled": "Activé"
@@ -248,21 +248,14 @@
 		},
 		"language": "Langue",
 		"mods": {
-			"needs": {
-				"off": "Nous désactiverons aussi ce qui dépend de ce mod : {mods}",
-				"on": "Nous activerons aussi ce dont ce mod a besoin : {mods}",
-				"get": "Nous installerons aussi ce dont ce mod a besoin : {mods}",
-				"back": "Activer aussi ce qui dépend de ce mod ? {mods}"
-			},
-			"extensions": "Extensions",
-			"moreRules": "Plus de règles : dans la boutique de mods",
 			"actions": {
 				"disable": "Désactiver",
 				"enable": "Activer",
 				"remove": "Supprimer",
 				"removeAnyway": "Supprimer quand même",
 				"retry": "Réessayer",
-				"update": "Mettre à jour"
+				"update": "Mettre à jour",
+				"updateAll": "Tout mettre à jour ({count})"
 			},
 			"blocked": "« {id} » a été désactivé — cette version a été signalée comme dangereuse. Vérifiez la Mod Store pour une mise à jour.",
 			"browse": {
@@ -297,7 +290,15 @@
 				"list": "Impossible de charger les mods installés. {error}",
 				"uninstallPartial": "Supprimé, mais le mod n'a pas pu nettoyer ses données pour : {characters}"
 			},
+			"extensions": "Extensions",
 			"installSuccess": "« {id} » installé",
+			"moreRules": "Plus de règles : dans la boutique de mods",
+			"needs": {
+				"back": "Activer aussi ce qui dépend de ce mod ? {mods}",
+				"get": "Nous installerons aussi ce dont ce mod a besoin : {mods}",
+				"off": "Nous désactiverons aussi ce qui dépend de ce mod : {mods}",
+				"on": "Nous activerons aussi ce dont ce mod a besoin : {mods}"
+			},
 			"reloadPrompt": {
 				"later": "Plus tard",
 				"message": "Les modifications des mods prennent effet après le redémarrage de l'application.",
@@ -324,6 +325,7 @@
 				"installed": "Installés"
 			},
 			"title": "Mods",
+			"updateAllSuccess": "Mods mis à jour : {count}",
 			"updateSuccess": "« {id} » mis à jour"
 		},
 		"theme": {

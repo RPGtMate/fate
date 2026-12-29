@@ -50,7 +50,6 @@
 		"your-characters": "Dine karakterer"
 	},
 	"common": {
-		"rules": "Regler",
 		"actions": {
 			"add": "Legg til",
 			"back": "Tilbake",
@@ -79,6 +78,7 @@
 			"remove-named": "Er du sikker på at du vil fjerne \"{value}\"?"
 		},
 		"or": "eller",
+		"rules": "Regler",
 		"state": {
 			"disabled": "Deaktivert",
 			"enabled": "Aktivert"
@@ -248,21 +248,14 @@
 		},
 		"language": "Språk",
 		"mods": {
-			"needs": {
-				"off": "Vi slår også av alt som trenger denne modden: {mods}",
-				"on": "Vi slår også på alt denne modden trenger: {mods}",
-				"get": "Vi installerer også alt denne modden trenger: {mods}",
-				"back": "Vil du også aktivere det som krever denne modden? {mods}"
-			},
-			"extensions": "Utvidelser",
-			"moreRules": "Flere regler: i modbutikken",
 			"actions": {
 				"disable": "Deaktiver",
 				"enable": "Aktiver",
 				"remove": "Fjern",
 				"removeAnyway": "Fjern likevel",
 				"retry": "Prøv igjen",
-				"update": "Oppdater"
+				"update": "Oppdater",
+				"updateAll": "Oppdater alle ({count})"
 			},
 			"blocked": "\"{id}\" ble deaktivert — denne versjonen er merket som usikker. Sjekk Mod Store for en oppdatering.",
 			"browse": {
@@ -297,7 +290,15 @@
 				"list": "Kunne ikke laste installerte mods. {error}",
 				"uninstallPartial": "Fjernet, men modden klarte ikke å rydde opp dataene sine hos: {characters}"
 			},
+			"extensions": "Utvidelser",
 			"installSuccess": "\"{id}\" installert",
+			"moreRules": "Flere regler: i modbutikken",
+			"needs": {
+				"back": "Vil du også aktivere det som krever denne modden? {mods}",
+				"get": "Vi installerer også alt denne modden trenger: {mods}",
+				"off": "Vi slår også av alt som trenger denne modden: {mods}",
+				"on": "Vi slår også på alt denne modden trenger: {mods}"
+			},
 			"reloadPrompt": {
 				"later": "Senere",
 				"message": "Endringer i mods trer i kraft når appen startes på nytt.",
@@ -324,6 +325,7 @@
 				"installed": "Installert"
 			},
 			"title": "Mods",
+			"updateAllSuccess": "Oppdaterte mods: {count}",
 			"updateSuccess": "\"{id}\" oppdatert"
 		},
 		"theme": {

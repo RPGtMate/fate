@@ -1,7 +1,20 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { IonList, IonListHeader, IonItem, IonLabel, IonNote, IonSearchbar, IonToggle, IonSpinner, IonRefresher, IonRefresherContent, IonBadge, IonThumbnail } from '@ionic/vue'
+import {
+	IonList,
+	IonListHeader,
+	IonItem,
+	IonLabel,
+	IonNote,
+	IonSearchbar,
+	IonToggle,
+	IonSpinner,
+	IonRefresher,
+	IonRefresherContent,
+	IonBadge,
+	IonThumbnail
+} from '@ionic/vue'
 import { getIndex, refreshIndex, type RegistryModEntry } from '@/mods/registryClient'
 import { checkForUpdates, fallbackModStoreImage, getModStoreImageUrl, isEntryCompatible, isEntryPublished } from '@/mods/installService'
 import useRegistryBase from '@/composables/useRegistryBase'
@@ -144,64 +157,64 @@ function openDetail(entry: RegistryModEntry) {
 		{{ $t('settings.mods.browse.loadError', { error: loadError }) }}
 	</ion-note>
 	<template v-else-if="filteredEntries.length">
-	<ion-list
-		v-for="group in groups"
-		:key="group.id"
-		:inset="true"
-		:data-testid="`mod-store-${group.id}`"
-	>
-		<ion-list-header v-if="groups.length > 1">
-			<ion-label>{{ $t(`settings.mods.${group.id}`) }}</ion-label>
-		</ion-list-header>
-		<ion-item
-			v-for="entry in group.entries"
-			:key="entry.id"
-			button
-			data-testid="mod-store-entry"
-			:data-testname="entry.id"
-			@click="openDetail(entry)"
+		<ion-list
+			v-for="group in groups"
+			:key="group.id"
+			:inset="true"
+			:data-testid="`mod-store-${group.id}`"
 		>
-			<ion-thumbnail
-				slot="start"
-				class="overflow-hidden rounded-lg [--size:4.5rem]"
+			<ion-list-header v-if="groups.length > 1">
+				<ion-label>{{ $t(`settings.mods.${group.id}`) }}</ion-label>
+			</ion-list-header>
+			<ion-item
+				v-for="entry in group.entries"
+				:key="entry.id"
+				button
+				data-testid="mod-store-entry"
+				:data-testname="entry.id"
+				@click="openDetail(entry)"
 			>
-				<img
-					data-testid="mod-store-entry-image"
-					:src="coverSrc(entry)"
-					:alt="displayStrings(entry).name"
-					class="aspect-square size-full object-cover"
-					@error="fallbackModStoreImage"
-				/>
-			</ion-thumbnail>
-			<ion-label>
-				<h2>{{ displayStrings(entry).name }}</h2>
-				<p>{{ entry.id }} · v{{ entry.latestVersion }}</p>
-				<p>{{ displayStrings(entry).short }}</p>
-				<div class="mt-1 flex flex-wrap gap-1">
-					<ion-badge
-						v-if="updateIds.has(entry.id)"
-						color="warning"
-						data-testid="mod-store-update-badge"
-					>
-						{{ $t('settings.mods.detail.updateAvailable') }}
-					</ion-badge>
-					<ion-badge
-						v-else-if="installedIds.has(entry.id)"
-						color="success"
-						data-testid="mod-store-installed-badge"
-					>
-						{{ $t('settings.mods.detail.installed') }}
-					</ion-badge>
-					<ion-badge
-						v-if="!isEntryCompatible(entry)"
-						color="danger"
-					>
-						{{ $t('settings.mods.browse.incompatible') }}
-					</ion-badge>
-				</div>
-			</ion-label>
-		</ion-item>
-	</ion-list>
+				<ion-thumbnail
+					slot="start"
+					class="overflow-hidden rounded-lg [--size:4.5rem]"
+				>
+					<img
+						data-testid="mod-store-entry-image"
+						:src="coverSrc(entry)"
+						:alt="displayStrings(entry).name"
+						class="aspect-square size-full object-cover"
+						@error="fallbackModStoreImage"
+					/>
+				</ion-thumbnail>
+				<ion-label>
+					<h2>{{ displayStrings(entry).name }}</h2>
+					<p>{{ entry.id }} · v{{ entry.latestVersion }}</p>
+					<p>{{ displayStrings(entry).short }}</p>
+					<div class="mt-1 flex flex-wrap gap-1">
+						<ion-badge
+							v-if="updateIds.has(entry.id)"
+							color="warning"
+							data-testid="mod-store-update-badge"
+						>
+							{{ $t('settings.mods.detail.updateAvailable') }}
+						</ion-badge>
+						<ion-badge
+							v-else-if="installedIds.has(entry.id)"
+							color="success"
+							data-testid="mod-store-installed-badge"
+						>
+							{{ $t('settings.mods.detail.installed') }}
+						</ion-badge>
+						<ion-badge
+							v-if="!isEntryCompatible(entry)"
+							color="danger"
+						>
+							{{ $t('settings.mods.browse.incompatible') }}
+						</ion-badge>
+					</div>
+				</ion-label>
+			</ion-item>
+		</ion-list>
 	</template>
 	<ion-note
 		v-else

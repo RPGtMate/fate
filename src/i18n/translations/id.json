@@ -50,7 +50,6 @@
 		"your-characters": "Karakter Anda"
 	},
 	"common": {
-		"rules": "Aturan",
 		"actions": {
 			"add": "Tambah",
 			"back": "Kembali",
@@ -79,6 +78,7 @@
 			"remove-named": "Apakah Anda yakin ingin menghapus \"{value}\"?"
 		},
 		"or": "atau",
+		"rules": "Aturan",
 		"state": {
 			"disabled": "Dinonaktifkan",
 			"enabled": "Diaktifkan"
@@ -248,21 +248,14 @@
 		},
 		"language": "Bahasa",
 		"mods": {
-			"needs": {
-				"off": "Mod yang bergantung pada mod ini juga akan dinonaktifkan: {mods}",
-				"on": "Mod yang dibutuhkan mod ini juga akan diaktifkan: {mods}",
-				"get": "Mod yang dibutuhkan mod ini juga akan diinstal: {mods}",
-				"back": "Aktifkan juga mod yang bergantung padanya? {mods}"
-			},
-			"extensions": "Ekstensi",
-			"moreRules": "Aturan lainnya: di toko mod",
 			"actions": {
 				"disable": "Nonaktifkan",
 				"enable": "Aktifkan",
 				"remove": "Hapus",
 				"removeAnyway": "Hapus saja",
 				"retry": "Coba lagi",
-				"update": "Perbarui"
+				"update": "Perbarui",
+				"updateAll": "Perbarui semua ({count})"
 			},
 			"blocked": "\"{id}\" dinonaktifkan — versinya ditandai tidak aman. Periksa Mod Store untuk pembaruan.",
 			"browse": {
@@ -297,7 +290,15 @@
 				"list": "Tidak dapat memuat mod terpasang. {error}",
 				"uninstallPartial": "Dihapus, tetapi mod tidak dapat membersihkan datanya pada: {characters}"
 			},
+			"extensions": "Ekstensi",
 			"installSuccess": "\"{id}\" dipasang",
+			"moreRules": "Aturan lainnya: di toko mod",
+			"needs": {
+				"back": "Aktifkan juga mod yang bergantung padanya? {mods}",
+				"get": "Mod yang dibutuhkan mod ini juga akan diinstal: {mods}",
+				"off": "Mod yang bergantung pada mod ini juga akan dinonaktifkan: {mods}",
+				"on": "Mod yang dibutuhkan mod ini juga akan diaktifkan: {mods}"
+			},
 			"reloadPrompt": {
 				"later": "Nanti",
 				"message": "Perubahan mod berlaku setelah aplikasi dimulai ulang.",
@@ -324,6 +325,7 @@
 				"installed": "Terpasang"
 			},
 			"title": "Mod",
+			"updateAllSuccess": "Mod diperbarui: {count}",
 			"updateSuccess": "\"{id}\" diperbarui"
 		},
 		"theme": {

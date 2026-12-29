@@ -50,7 +50,6 @@
 		"your-characters": "Your characters"
 	},
 	"common": {
-		"rules": "Rules",
 		"actions": {
 			"add": "Add",
 			"back": "Back",
@@ -79,6 +78,7 @@
 			"remove-named": "Are you sure you want to remove \"{value}\"?"
 		},
 		"or": "or",
+		"rules": "Rules",
 		"state": {
 			"disabled": "Disabled",
 			"enabled": "Enabled"
@@ -202,6 +202,7 @@
 				"title": "Legal & Attribution"
 			},
 			"license": "License",
+			"mod-author": "Modded by",
 			"privacy-policy": {
 				"accept-policy": "I've read and accept the privacy policy",
 				"acceptance-date": "Acceptance date: {value}",
@@ -211,8 +212,7 @@
 			},
 			"source-code": "Source code",
 			"title": "About the app",
-			"version": "Version",
-			"mod-author": "Modded by"
+			"version": "Version"
 		},
 		"developer": {
 			"debugInfo": {
@@ -249,21 +249,14 @@
 		},
 		"language": "Language",
 		"mods": {
-			"needs": {
-				"off": "These mods need it and will be turned off too: {mods}",
-				"on": "It needs these mods, they will be turned on too: {mods}",
-				"get": "It needs these mods, they will be installed too: {mods}",
-				"back": "These mods depend on it and are off. Turn them on too? {mods}"
-			},
-			"extensions": "Extensions",
-			"moreRules": "More rules: in the mod store",
 			"actions": {
 				"disable": "Disable",
 				"enable": "Enable",
 				"remove": "Remove",
 				"removeAnyway": "Remove anyway",
 				"retry": "Retry",
-				"update": "Update"
+				"update": "Update",
+				"updateAll": "Update all ({count})"
 			},
 			"blocked": "\"{id}\" was disabled — its version was flagged as unsafe. Check the Mod Store for an update.",
 			"browse": {
@@ -298,7 +291,15 @@
 				"list": "Could not load installed mods. {error}",
 				"uninstallPartial": "Removed, but the mod could not clean up its data on: {characters}"
 			},
+			"extensions": "Extensions",
 			"installSuccess": "\"{id}\" installed",
+			"moreRules": "More rules: in the mod store",
+			"needs": {
+				"back": "These mods depend on it and are off. Turn them on too? {mods}",
+				"get": "It needs these mods, they will be installed too: {mods}",
+				"off": "These mods need it and will be turned off too: {mods}",
+				"on": "It needs these mods, they will be turned on too: {mods}"
+			},
 			"reloadPrompt": {
 				"later": "Later",
 				"message": "Mod changes take effect after the app restarts.",
@@ -325,6 +326,7 @@
 				"installed": "Installed"
 			},
 			"title": "Mods",
+			"updateAllSuccess": "Mods updated: {count}",
 			"updateSuccess": "\"{id}\" updated"
 		},
 		"theme": {

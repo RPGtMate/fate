@@ -50,7 +50,6 @@
 		"your-characters": "Karakterleriniz"
 	},
 	"common": {
-		"rules": "Kurallar",
 		"actions": {
 			"add": "Ekle",
 			"back": "Geri",
@@ -79,6 +78,7 @@
 			"remove-named": "\"{value}\" adlı öğeyi kaldırmak istediğinizden emin misiniz?"
 		},
 		"or": "veya",
+		"rules": "Kurallar",
 		"state": {
 			"disabled": "Devre Dışı",
 			"enabled": "Etkin"
@@ -248,21 +248,14 @@
 		},
 		"language": "Dil",
 		"mods": {
-			"needs": {
-				"off": "Bu moda bağlı olan her şey de kapatılacak: {mods}",
-				"on": "Bu mod için gereken her şey de açılacak: {mods}",
-				"get": "Bu mod için gereken her şey de yüklenecek: {mods}",
-				"back": "Bu moda bağlı her şey de etkinleştirilsin mi? {mods}"
-			},
-			"extensions": "Eklentiler",
-			"moreRules": "Diğer kurallar: mod mağazasında",
 			"actions": {
 				"disable": "Devre dışı bırak",
 				"enable": "Etkinleştir",
 				"remove": "Kaldır",
 				"removeAnyway": "Yine de kaldır",
 				"retry": "Yeniden dene",
-				"update": "Güncelle"
+				"update": "Güncelle",
+				"updateAll": "Tümünü güncelle ({count})"
 			},
 			"blocked": "\"{id}\" devre dışı bırakıldı — bu sürüm güvensiz olarak işaretlendi. Güncelleme için Mod Store’u kontrol edin.",
 			"browse": {
@@ -297,7 +290,15 @@
 				"list": "Kurulu modlar yüklenemedi. {error}",
 				"uninstallPartial": "Kaldırıldı, ancak mod şu karakterlerdeki verilerini temizleyemedi: {characters}"
 			},
+			"extensions": "Eklentiler",
 			"installSuccess": "\"{id}\" kuruldu",
+			"moreRules": "Diğer kurallar: mod mağazasında",
+			"needs": {
+				"back": "Bu moda bağlı her şey de etkinleştirilsin mi? {mods}",
+				"get": "Bu mod için gereken her şey de yüklenecek: {mods}",
+				"off": "Bu moda bağlı olan her şey de kapatılacak: {mods}",
+				"on": "Bu mod için gereken her şey de açılacak: {mods}"
+			},
 			"reloadPrompt": {
 				"later": "Daha sonra",
 				"message": "Mod değişiklikleri uygulama yeniden başlatıldıktan sonra geçerli olur.",
@@ -324,6 +325,7 @@
 				"installed": "Kurulu"
 			},
 			"title": "Modlar",
+			"updateAllSuccess": "Güncellenen modlar: {count}",
 			"updateSuccess": "\"{id}\" güncellendi"
 		},
 		"theme": {

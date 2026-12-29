@@ -50,7 +50,6 @@
 		"your-characters": "Dina karaktärer"
 	},
 	"common": {
-		"rules": "Regler",
 		"actions": {
 			"add": "Lägg till",
 			"back": "Tillbaka",
@@ -79,6 +78,7 @@
 			"remove-named": "Är du säker på att du vill ta bort \"{value}\"?"
 		},
 		"or": "eller",
+		"rules": "Regler",
 		"state": {
 			"disabled": "Inaktiverad",
 			"enabled": "Aktiverad"
@@ -248,21 +248,14 @@
 		},
 		"language": "Språk",
 		"mods": {
-			"needs": {
-				"off": "Vi stänger också av allt som behöver den här modden: {mods}",
-				"on": "Vi slår också på allt som den här modden behöver: {mods}",
-				"get": "Vi installerar också allt som den här modden behöver: {mods}",
-				"back": "Vill du också aktivera det som kräver den här modden? {mods}"
-			},
-			"extensions": "Tillägg",
-			"moreRules": "Fler regler: i modbutiken",
 			"actions": {
 				"disable": "Inaktivera",
 				"enable": "Aktivera",
 				"remove": "Ta bort",
 				"removeAnyway": "Ta bort ändå",
 				"retry": "Försök igen",
-				"update": "Uppdatera"
+				"update": "Uppdatera",
+				"updateAll": "Uppdatera alla ({count})"
 			},
 			"blocked": "\"{id}\" inaktiverades — den här versionen flaggades som osäker. Kolla Mod Store efter en uppdatering.",
 			"browse": {
@@ -297,7 +290,15 @@
 				"list": "Kunde inte läsa in installerade mods. {error}",
 				"uninstallPartial": "Borttagen, men modden kunde inte städa bort sina data hos: {characters}"
 			},
+			"extensions": "Tillägg",
 			"installSuccess": "\"{id}\" installerad",
+			"moreRules": "Fler regler: i modbutiken",
+			"needs": {
+				"back": "Vill du också aktivera det som kräver den här modden? {mods}",
+				"get": "Vi installerar också allt som den här modden behöver: {mods}",
+				"off": "Vi stänger också av allt som behöver den här modden: {mods}",
+				"on": "Vi slår också på allt som den här modden behöver: {mods}"
+			},
 			"reloadPrompt": {
 				"later": "Senare",
 				"message": "Ändringar av moddar börjar gälla när appen startas om.",
@@ -324,6 +325,7 @@
 				"installed": "Installerade"
 			},
 			"title": "Mods",
+			"updateAllSuccess": "Uppdaterade moddar: {count}",
 			"updateSuccess": "\"{id}\" uppdaterad"
 		},
 		"theme": {

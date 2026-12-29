@@ -50,7 +50,6 @@
 		"your-characters": "Deine Charaktere"
 	},
 	"common": {
-		"rules": "Regeln",
 		"actions": {
 			"add": "Hinzufügen",
 			"back": "Zurück",
@@ -79,6 +78,7 @@
 			"remove-named": "Möchten Sie \"{value}\" wirklich entfernen?"
 		},
 		"or": "oder",
+		"rules": "Regeln",
 		"state": {
 			"disabled": "Deaktiviert",
 			"enabled": "Aktiviert"
@@ -248,21 +248,14 @@
 		},
 		"language": "Sprache",
 		"mods": {
-			"needs": {
-				"off": "Wir deaktivieren auch alles, was von dieser Mod abhängt: {mods}",
-				"on": "Wir aktivieren auch alles, was diese Mod braucht: {mods}",
-				"get": "Wir installieren auch alles, was diese Mod braucht: {mods}",
-				"back": "Auch aktivieren, was von dieser Mod abhängt? {mods}"
-			},
-			"extensions": "Erweiterungen",
-			"moreRules": "Weitere Regeln: im Mod-Shop",
 			"actions": {
 				"disable": "Deaktivieren",
 				"enable": "Aktivieren",
 				"remove": "Entfernen",
 				"removeAnyway": "Trotzdem entfernen",
 				"retry": "Erneut versuchen",
-				"update": "Aktualisieren"
+				"update": "Aktualisieren",
+				"updateAll": "Alle aktualisieren ({count})"
 			},
 			"blocked": "„{id}“ wurde deaktiviert — diese Version wurde als unsicher markiert. Prüfe den Mod Store auf ein Update.",
 			"browse": {
@@ -297,7 +290,15 @@
 				"list": "Installierte Mods konnten nicht geladen werden. {error}",
 				"uninstallPartial": "Entfernt, aber die Mod konnte ihre Daten bei folgenden Charakteren nicht bereinigen: {characters}"
 			},
+			"extensions": "Erweiterungen",
 			"installSuccess": "„{id}“ installiert",
+			"moreRules": "Weitere Regeln: im Mod-Shop",
+			"needs": {
+				"back": "Auch aktivieren, was von dieser Mod abhängt? {mods}",
+				"get": "Wir installieren auch alles, was diese Mod braucht: {mods}",
+				"off": "Wir deaktivieren auch alles, was von dieser Mod abhängt: {mods}",
+				"on": "Wir aktivieren auch alles, was diese Mod braucht: {mods}"
+			},
 			"reloadPrompt": {
 				"later": "Später",
 				"message": "Änderungen an Mods werden nach einem Neustart der App wirksam.",
@@ -324,6 +325,7 @@
 				"installed": "Installiert"
 			},
 			"title": "Mods",
+			"updateAllSuccess": "Mods aktualisiert: {count}",
 			"updateSuccess": "„{id}“ aktualisiert"
 		},
 		"theme": {

@@ -50,7 +50,6 @@
 		"your-characters": "你的角色"
 	},
 	"common": {
-		"rules": "规则",
 		"actions": {
 			"add": "添加",
 			"back": "返回",
@@ -79,6 +78,7 @@
 			"remove-named": "您确定要删除“{value}”吗？"
 		},
 		"or": "或",
+		"rules": "规则",
 		"state": {
 			"disabled": "禁用",
 			"enabled": "启用"
@@ -248,21 +248,14 @@
 		},
 		"language": "语言",
 		"mods": {
-			"needs": {
-				"off": "依赖此模组的模组也将停用：{mods}",
-				"on": "此模组所需的模组也将启用：{mods}",
-				"get": "此模组所需的模组也将安装：{mods}",
-				"back": "也要启用依赖此模组的模组吗？ {mods}"
-			},
-			"extensions": "扩展功能",
-			"moreRules": "更多规则：前往模组商店",
 			"actions": {
 				"disable": "禁用",
 				"enable": "启用",
 				"remove": "移除",
 				"removeAnyway": "仍然移除",
 				"retry": "重试",
-				"update": "更新"
+				"update": "更新",
+				"updateAll": "全部更新（{count}）"
 			},
 			"blocked": "“{id}”已禁用——该版本被标记为不安全。请在模组商店检查更新。",
 			"browse": {
@@ -297,7 +290,15 @@
 				"list": "无法加载已安装的模组。{error}",
 				"uninstallPartial": "已移除，但该模组未能清理以下角色中的数据：{characters}"
 			},
+			"extensions": "扩展功能",
 			"installSuccess": "已安装“{id}”",
+			"moreRules": "更多规则：前往模组商店",
+			"needs": {
+				"back": "也要启用依赖此模组的模组吗？ {mods}",
+				"get": "此模组所需的模组也将安装：{mods}",
+				"off": "依赖此模组的模组也将停用：{mods}",
+				"on": "此模组所需的模组也将启用：{mods}"
+			},
 			"reloadPrompt": {
 				"later": "稍后",
 				"message": "模组更改将在应用重启后生效。",
@@ -324,6 +325,7 @@
 				"installed": "已安装"
 			},
 			"title": "模组",
+			"updateAllSuccess": "已更新模组：{count}",
 			"updateSuccess": "已更新“{id}”"
 		},
 		"theme": {

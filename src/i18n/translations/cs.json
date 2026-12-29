@@ -50,7 +50,6 @@
 		"your-characters": "Vaše postavy"
 	},
 	"common": {
-		"rules": "Pravidla",
 		"actions": {
 			"add": "Přidat",
 			"back": "Zpět",
@@ -79,6 +78,7 @@
 			"remove-named": "Jste si jisti, že chcete odstranit \"{value}\"?"
 		},
 		"or": "nebo",
+		"rules": "Pravidla",
 		"state": {
 			"disabled": "Deaktivováno",
 			"enabled": "Aktivováno"
@@ -248,21 +248,14 @@
 		},
 		"language": "Jazyk",
 		"mods": {
-			"needs": {
-				"off": "Vypneme i vše, co závisí na tomto modu: {mods}",
-				"on": "Zapneme i vše, co tento mod potřebuje: {mods}",
-				"get": "Nainstalujeme i vše, co tento mod potřebuje: {mods}",
-				"back": "Zapnout i to, co závisí na tomto modu? {mods}"
-			},
-			"extensions": "Rozšíření",
-			"moreRules": "Další pravidla: v obchodě s mody",
 			"actions": {
 				"disable": "Deaktivovat",
 				"enable": "Aktivovat",
 				"remove": "Odebrat",
 				"removeAnyway": "Přesto odebrat",
 				"retry": "Zkusit znovu",
-				"update": "Aktualizovat"
+				"update": "Aktualizovat",
+				"updateAll": "Aktualizovat vše ({count})"
 			},
 			"blocked": "„{id}“ byl deaktivován — tato verze byla označena jako nebezpečná. Zkontrolujte aktualizaci v Mod Store.",
 			"browse": {
@@ -297,7 +290,15 @@
 				"list": "Nepodařilo se načíst nainstalované mody. {error}",
 				"uninstallPartial": "Odebráno, ale mod nedokázal vyčistit svá data u: {characters}"
 			},
+			"extensions": "Rozšíření",
 			"installSuccess": "„{id}“ nainstalován",
+			"moreRules": "Další pravidla: v obchodě s mody",
+			"needs": {
+				"back": "Zapnout i to, co závisí na tomto modu? {mods}",
+				"get": "Nainstalujeme i vše, co tento mod potřebuje: {mods}",
+				"off": "Vypneme i vše, co závisí na tomto modu: {mods}",
+				"on": "Zapneme i vše, co tento mod potřebuje: {mods}"
+			},
 			"reloadPrompt": {
 				"later": "Později",
 				"message": "Změny modů se projeví po restartu aplikace.",
@@ -324,6 +325,7 @@
 				"installed": "Nainstalované"
 			},
 			"title": "Mody",
+			"updateAllSuccess": "Aktualizované mody: {count}",
 			"updateSuccess": "„{id}“ aktualizován"
 		},
 		"theme": {

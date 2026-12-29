@@ -50,7 +50,6 @@
 		"your-characters": "Tus personajes"
 	},
 	"common": {
-		"rules": "Reglas",
 		"actions": {
 			"add": "Agregar",
 			"back": "Atrás",
@@ -79,6 +78,7 @@
 			"remove-named": "¿Estás seguro de que quieres eliminar \"{value}\"?"
 		},
 		"or": "o",
+		"rules": "Reglas",
 		"state": {
 			"disabled": "Deshabilitado",
 			"enabled": "Habilitado"
@@ -248,21 +248,14 @@
 		},
 		"language": "Idioma",
 		"mods": {
-			"needs": {
-				"off": "También desactivaremos lo que depende de este mod: {mods}",
-				"on": "También activaremos lo que este mod necesita: {mods}",
-				"get": "También instalaremos lo que este mod necesita: {mods}",
-				"back": "¿Activar también lo que depende de este mod? {mods}"
-			},
-			"extensions": "Extensiones",
-			"moreRules": "Más reglas: en la tienda de mods",
 			"actions": {
 				"disable": "Desactivar",
 				"enable": "Activar",
 				"remove": "Eliminar",
 				"removeAnyway": "Eliminar de todos modos",
 				"retry": "Reintentar",
-				"update": "Actualizar"
+				"update": "Actualizar",
+				"updateAll": "Actualizar todo ({count})"
 			},
 			"blocked": "\"{id}\" se desactivó: su versión se marcó como insegura. Busca una actualización en la Mod Store.",
 			"browse": {
@@ -297,7 +290,15 @@
 				"list": "No se pudieron cargar los mods instalados. {error}",
 				"uninstallPartial": "Eliminado, pero el mod no pudo limpiar sus datos en: {characters}"
 			},
+			"extensions": "Extensiones",
 			"installSuccess": "\"{id}\" instalado",
+			"moreRules": "Más reglas: en la tienda de mods",
+			"needs": {
+				"back": "¿Activar también lo que depende de este mod? {mods}",
+				"get": "También instalaremos lo que este mod necesita: {mods}",
+				"off": "También desactivaremos lo que depende de este mod: {mods}",
+				"on": "También activaremos lo que este mod necesita: {mods}"
+			},
 			"reloadPrompt": {
 				"later": "Más tarde",
 				"message": "Los cambios en los mods se aplican al reiniciar la aplicación.",
@@ -324,6 +325,7 @@
 				"installed": "Instalados"
 			},
 			"title": "Mods",
+			"updateAllSuccess": "Mods actualizados: {count}",
 			"updateSuccess": "\"{id}\" actualizado"
 		},
 		"theme": {

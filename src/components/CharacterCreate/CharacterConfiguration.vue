@@ -38,7 +38,10 @@ const has = (id: string) => sheetModules.some(mod => mod.id === id)
 const rules = computed(() => rulesOf(modulesForDisplay.value.filter(mod => mod.isSelected).map(mod => mod.id)))
 const available = RULES.filter(one => one === 'core' || has(`rpgtmate@${one}`))
 function setRules(next: Rules, approaches: boolean) {
-	choose(RULE_MODS, modsOf(next, approaches, sheetModules).filter(id => RULE_MODS.includes(id) || id === LIBRARY_MOD))
+	choose(
+		RULE_MODS,
+		modsOf(next, approaches, sheetModules).filter(id => RULE_MODS.includes(id) || id === LIBRARY_MOD)
+	)
 }
 
 const name = ref<string>(initialName || '')

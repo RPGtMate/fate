@@ -3,7 +3,15 @@ import i18n from '@/i18n'
 import { modsService } from '@/db/tables/mods'
 import { getIndex } from '@/mods/registryClient'
 import { ModRegistry } from '@/mods/modRegistry'
-import { changeRegistryVersion, installFromRegistry, setEnabled, type InstallOutcome, type SimpleOutcome } from '@/mods/installService'
+import {
+	changeRegistryVersion,
+	checkForUpdates,
+	installFromRegistry,
+	setEnabled,
+	updateFromRegistry,
+	type InstallOutcome,
+	type SimpleOutcome
+} from '@/mods/installService'
 import { dependentsOf, leftWithoutRequirements, manifestOf, missingRequirements } from './requirements'
 
 /** Not needed, but nearly always wanted together. Asked for in the same way. */
@@ -58,7 +66,8 @@ export async function withRequirements(action: () => Promise<SimpleOutcome>): Pr
 	if (!result.needs.every(add)) return result
 	const { t } = i18n.global
 	const message = [on.length ? await labelled('on', on) : '', get.length ? await labelled('get', get) : ''].filter(Boolean).join('\n\n')
-	if (!(await confirm(message, t(get.length ? 'settings.mods.detail.install' : 'settings.mods.actions.enable')))) return { ok: false, error: result.error, cancelled: true }
+	if (!(await confirm(message, t(get.length ? 'settings.mods.detail.install' : 'settings.mods.actions.enable'))))
+		return { ok: false, error: result.error, cancelled: true }
 	for (const id of order) {
 		let done: SimpleOutcome = on.includes(id) ? await setEnabled(id, true) : rows.has(id) ? await changeRegistryVersion(id) : await installFromRegistry(id)
 		// It was off, and the version is too old as well.
@@ -72,6 +81,39 @@ export async function withRequirements(action: () => Promise<SimpleOutcome>): Pr
 		if (!newer.ok) return newer
 	}
 	return action()
+}
+
+export interface UpdateAllOutcome {
+	updated: string[]
+	failed: { id: string; name: string; error: string }[]
+}
+
+/** Updates everything the store has a newer version of; what others need goes first. One that fails does not stop the rest. */
+export async function updateAll(onStep: (id: string) => void = () => {}): Promise<UpdateAllOutcome> {
+	const { index } = await getIndex()
+	const waiting = (await checkForUpdates()).map(one => one.id)
+	const order: string[] = []
+	const seen = new Set<string>()
+	const add = (id: string) => {
+		if (seen.has(id)) return
+		seen.add(id)
+		Object.keys(index?.mods.find(mod => mod.id === id)?.dependencies ?? {}).forEach(add)
+		if (waiting.includes(id)) order.push(id)
+	}
+	waiting.forEach(add)
+	const outcome: UpdateAllOutcome = { updated: [], failed: [] }
+	for (const id of order) {
+		// It may have come along with another one.
+		if (!(await checkForUpdates()).some(one => one.id === id)) {
+			outcome.updated.push(id)
+			continue
+		}
+		onStep(id)
+		const result = await withRequirements(() => updateFromRegistry(id))
+		if (result.ok) outcome.updated.push(id)
+		else if (!result.cancelled) outcome.failed.push({ id, name: await nameOf(id), error: result.error })
+	}
+	return outcome
 }
 
 /** What went off together with a mod, to offer it when the mod is turned on again. */
@@ -89,12 +131,27 @@ export async function offerBack(id: string): Promise<void> {
 	const before = JSON.parse(localStorage.getItem(offWithKey(id)) ?? '[]') as string[]
 	localStorage.removeItem(offWithKey(id))
 	const rows = await modsService.getAll()
-	const off = dependentsOf(id, rows).filter(row => !row.enabled && before.includes(row.id)).reverse()
-	if (!off.length || !(await confirm(await labelled('back', off.map(row => row.id)), i18n.global.t('settings.mods.actions.enable')))) return
+	const off = dependentsOf(id, rows)
+		.filter(row => !row.enabled && before.includes(row.id))
+		.reverse()
+	if (
+		!off.length ||
+		!(await confirm(
+			await labelled(
+				'back',
+				off.map(row => row.id)
+			),
+			i18n.global.t('settings.mods.actions.enable')
+		))
+	)
+		return
 	for (const row of off) await setEnabled(row.id, true)
 }
 
-const enabledDependents = async (id: string) => dependentsOf(id, await modsService.getAll()).filter(row => row.enabled).map(row => row.id)
+const enabledDependents = async (id: string) =>
+	dependentsOf(id, await modsService.getAll())
+		.filter(row => row.enabled)
+		.map(row => row.id)
 
 /** A line for the question before a mod is removed. */
 export async function dependentsNote(id: string): Promise<string | undefined> {
@@ -124,7 +181,9 @@ export async function settleRequirements(): Promise<void> {
 		const left = leftWithoutRequirements(rows)
 		for (const row of left) await modsService.setEnabled(row.id, false)
 		for (const row of rows.filter(one => !one.enabled)) {
-			const ids = dependentsOf(row.id, rows).filter(one => left.includes(one)).map(one => one.id)
+			const ids = dependentsOf(row.id, rows)
+				.filter(one => left.includes(one))
+				.map(one => one.id)
 			if (ids.length) localStorage.setItem(offWithKey(row.id), JSON.stringify(ids))
 		}
 	} catch (e) {

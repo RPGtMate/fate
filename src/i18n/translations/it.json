@@ -50,7 +50,6 @@
 		"your-characters": "I tuoi personaggi"
 	},
 	"common": {
-		"rules": "Regole",
 		"actions": {
 			"add": "Aggiungi",
 			"back": "Indietro",
@@ -79,6 +78,7 @@
 			"remove-named": "Sei sicuro di voler rimuovere \"{value}\"?"
 		},
 		"or": "o",
+		"rules": "Regole",
 		"state": {
 			"disabled": "Disabilitato",
 			"enabled": "Abilitato"
@@ -248,21 +248,14 @@
 		},
 		"language": "Lingua",
 		"mods": {
-			"needs": {
-				"off": "Disattiveremo anche ciò che dipende da questa mod: {mods}",
-				"on": "Attiveremo anche ciò che serve a questa mod: {mods}",
-				"get": "Installeremo anche ciò che serve a questa mod: {mods}",
-				"back": "Attivare anche ciò che dipende da questa mod? {mods}"
-			},
-			"extensions": "Estensioni",
-			"moreRules": "Altre regole: nel negozio di mod",
 			"actions": {
 				"disable": "Disattiva",
 				"enable": "Attiva",
 				"remove": "Rimuovi",
 				"removeAnyway": "Rimuovi comunque",
 				"retry": "Riprova",
-				"update": "Aggiorna"
+				"update": "Aggiorna",
+				"updateAll": "Aggiorna tutto ({count})"
 			},
 			"blocked": "\"{id}\" è stato disattivato: questa versione è stata segnalata come non sicura. Controlla la Mod Store per un aggiornamento.",
 			"browse": {
@@ -297,7 +290,15 @@
 				"list": "Impossibile caricare i mod installati. {error}",
 				"uninstallPartial": "Rimosso, ma la mod non è riuscita a ripulire i suoi dati su: {characters}"
 			},
+			"extensions": "Estensioni",
 			"installSuccess": "\"{id}\" installato",
+			"moreRules": "Altre regole: nel negozio di mod",
+			"needs": {
+				"back": "Attivare anche ciò che dipende da questa mod? {mods}",
+				"get": "Installeremo anche ciò che serve a questa mod: {mods}",
+				"off": "Disattiveremo anche ciò che dipende da questa mod: {mods}",
+				"on": "Attiveremo anche ciò che serve a questa mod: {mods}"
+			},
 			"reloadPrompt": {
 				"later": "Più tardi",
 				"message": "Le modifiche alle mod hanno effetto dopo il riavvio dell'app.",
@@ -324,6 +325,7 @@
 				"installed": "Installati"
 			},
 			"title": "Mod",
+			"updateAllSuccess": "Mod aggiornate: {count}",
 			"updateSuccess": "\"{id}\" aggiornato"
 		},
 		"theme": {

@@ -20,7 +20,10 @@ const old = () => ({
 })
 const modern = {
 	name: 'Max',
-	_modules: { 'rpgtmate@approaches': { version: '1.0.0', config: { 'max-level': 5 } }, 'rpgtmate@community-library': { version: '1.1.0', config: { 'free-stunts': 2 } } },
+	_modules: {
+		'rpgtmate@approaches': { version: '1.0.0', config: { 'max-level': 5 } },
+		'rpgtmate@community-library': { version: '1.1.0', config: { 'free-stunts': 2 } }
+	},
 	'rpgtmate@approaches.levels': { quick: 3 },
 	'rpgtmate@community-library.stunts': [{ id: '1', name: 'Me First' }]
 }
@@ -32,7 +35,19 @@ it('moves approaches and their stunts to the new mods, once', () => {
 	expect(modernize({ name: 'x' })).toEqual({ name: 'x' })
 })
 
-const row = (id: string, sourceUrl: string) => ({ id, version: '1.0.0', source: 'url' as const, enabled: id !== 'rpgtmate@ai', manifestJson: '{}', bundleCode: 'x', translationsJson: '{}', sha256: '', sourceUrl, installedAt: 1, updatedAt: 1 })
+const row = (id: string, sourceUrl: string) => ({
+	id,
+	version: '1.0.0',
+	source: 'url' as const,
+	enabled: id !== 'rpgtmate@ai',
+	manifestJson: '{}',
+	bundleCode: 'x',
+	translationsJson: '{}',
+	sha256: '',
+	sourceUrl,
+	installedAt: 1,
+	updatedAt: 1
+})
 
 it('keeps the mods that came with the app and lets the store look after them', async () => {
 	await db.mods.bulkAdd([row('rpgtmate@ai', '/bundled-mods/ai'), row('someone@else', 'https://example.org/x')])
@@ -58,8 +73,13 @@ it('replaces the oldest ones, once', async () => {
 })
 
 it('knows which mods make which rules', () => {
-	const all = ['sonder@core-skills', 'sonder@core-stunts', 'sonder@core-stress'].map(id => ({ id, core: true })).concat(['rpgtmate@community-library', 'rpgtmate@approaches', 'rpgtmate@accelerated', 'rpgtmate@condensed', 'sonder@inventory'].map(id => ({ id, core: false })))
+	const all = ['sonder@core-skills', 'sonder@core-stunts', 'sonder@core-stress']
+		.map(id => ({ id, core: true }))
+		.concat(
+			['rpgtmate@community-library', 'rpgtmate@approaches', 'rpgtmate@accelerated', 'rpgtmate@condensed', 'sonder@inventory'].map(id => ({ id, core: false }))
+		)
 	expect(modsOf('core', false, all)).toEqual(['sonder@core-skills', 'sonder@core-stunts', 'sonder@core-stress', 'rpgtmate@community-library'])
 	expect(modsOf('accelerated', true, all)).toEqual(['sonder@core-stress', 'rpgtmate@community-library', 'rpgtmate@approaches', 'rpgtmate@accelerated'])
-	for (const rules of ['core', 'accelerated', 'condensed'] as const) for (const approaches of [true, false]) expect(rulesOf(modsOf(rules, approaches, all))).toEqual({ rules, approaches })
+	for (const rules of ['core', 'accelerated', 'condensed'] as const)
+		for (const approaches of [true, false]) expect(rulesOf(modsOf(rules, approaches, all))).toEqual({ rules, approaches })
 })

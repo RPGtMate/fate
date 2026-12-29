@@ -50,7 +50,6 @@
 		"your-characters": "あなたのキャラクター"
 	},
 	"common": {
-		"rules": "ルール",
 		"actions": {
 			"add": "追加",
 			"back": "戻る",
@@ -79,6 +78,7 @@
 			"remove-named": "\"{value}\" を削除してもよろしいですか？"
 		},
 		"or": "または",
+		"rules": "ルール",
 		"state": {
 			"disabled": "無効",
 			"enabled": "有効"
@@ -248,21 +248,14 @@
 		},
 		"language": "言語",
 		"mods": {
-			"needs": {
-				"off": "このMODに依存するMODも無効になります：{mods}",
-				"on": "このMODに必要なMODも有効になります：{mods}",
-				"get": "このMODに必要なMODもインストールされます：{mods}",
-				"back": "このMODを必要とするMODも有効にしますか？ {mods}"
-			},
-			"extensions": "拡張機能",
-			"moreRules": "ほかのルールはモッドストアで",
 			"actions": {
 				"disable": "無効化",
 				"enable": "有効化",
 				"remove": "削除",
 				"removeAnyway": "それでも削除",
 				"retry": "再試行",
-				"update": "更新"
+				"update": "更新",
+				"updateAll": "すべて更新 ({count})"
 			},
 			"blocked": "「{id}」は無効化されました — このバージョンは安全でないと判定されています。Mod Store で更新を確認してください。",
 			"browse": {
@@ -297,7 +290,15 @@
 				"list": "インストール済みモッドを読み込めませんでした。{error}",
 				"uninstallPartial": "削除しましたが、次のキャラクターのModデータを消去できませんでした: {characters}"
 			},
+			"extensions": "拡張機能",
 			"installSuccess": "「{id}」をインストールしました",
+			"moreRules": "ほかのルールはモッドストアで",
+			"needs": {
+				"back": "このMODを必要とするMODも有効にしますか？ {mods}",
+				"get": "このMODに必要なMODもインストールされます：{mods}",
+				"off": "このMODに依存するMODも無効になります：{mods}",
+				"on": "このMODに必要なMODも有効になります：{mods}"
+			},
 			"reloadPrompt": {
 				"later": "後で",
 				"message": "Modの変更はアプリの再起動後に反映されます。",
@@ -324,6 +325,7 @@
 				"installed": "インストール済み"
 			},
 			"title": "モッド",
+			"updateAllSuccess": "更新したMOD: {count}件",
 			"updateSuccess": "「{id}」を更新しました"
 		},
 		"theme": {

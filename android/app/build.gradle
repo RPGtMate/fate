@@ -7,8 +7,8 @@ android {
         applicationId "org.fatetable"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 17
-        versionName "2.0.1-table.17"
+        versionCode 18
+        versionName "2.0.1-table.18"
         // The language model part is big; -Pabi=arm64-v8a builds for real phones only, without the emulators.
         if (project.hasProperty('abi')) ndk { abiFilters project.property('abi') }
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"

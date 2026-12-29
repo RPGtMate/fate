@@ -50,7 +50,6 @@
 		"your-characters": "Twoje postacie"
 	},
 	"common": {
-		"rules": "Zasady",
 		"actions": {
 			"add": "Dodaj",
 			"back": "Wstecz",
@@ -79,6 +78,7 @@
 			"remove-named": "Czy na pewno chcesz usunąć \"{value}\"?"
 		},
 		"or": "lub",
+		"rules": "Zasady",
 		"state": {
 			"disabled": "Wyłączone",
 			"enabled": "Włączone"
@@ -248,21 +248,14 @@
 		},
 		"language": "Język",
 		"mods": {
-			"needs": {
-				"off": "Wyłączymy też wszystko, co zależy od tego moda: {mods}",
-				"on": "Włączymy też wszystko, czego potrzebuje ten mod: {mods}",
-				"get": "Zainstalujemy też wszystko, czego potrzebuje ten mod: {mods}",
-				"back": "Włączyć też to, co zależy od tego moda? {mods}"
-			},
-			"extensions": "Rozszerzenia",
-			"moreRules": "Więcej zasad: w sklepie z modami",
 			"actions": {
 				"disable": "Wyłącz",
 				"enable": "Włącz",
 				"remove": "Usuń",
 				"removeAnyway": "Usuń mimo to",
 				"retry": "Ponów",
-				"update": "Aktualizuj"
+				"update": "Aktualizuj",
+				"updateAll": "Aktualizuj wszystkie ({count})"
 			},
 			"blocked": "„{id}” został wyłączony — ta wersja została oznaczona jako niebezpieczna. Sprawdź aktualizację w Mod Store.",
 			"browse": {
@@ -297,7 +290,15 @@
 				"list": "Nie udało się wczytać zainstalowanych modów. {error}",
 				"uninstallPartial": "Usunięto, ale mod nie mógł wyczyścić swoich danych u: {characters}"
 			},
+			"extensions": "Rozszerzenia",
 			"installSuccess": "Zainstalowano „{id}”",
+			"moreRules": "Więcej zasad: w sklepie z modami",
+			"needs": {
+				"back": "Włączyć też to, co zależy od tego moda? {mods}",
+				"get": "Zainstalujemy też wszystko, czego potrzebuje ten mod: {mods}",
+				"off": "Wyłączymy też wszystko, co zależy od tego moda: {mods}",
+				"on": "Włączymy też wszystko, czego potrzebuje ten mod: {mods}"
+			},
 			"reloadPrompt": {
 				"later": "Później",
 				"message": "Zmiany w modach zaczną działać po ponownym uruchomieniu aplikacji.",
@@ -324,6 +325,7 @@
 				"installed": "Zainstalowane"
 			},
 			"title": "Mody",
+			"updateAllSuccess": "Zaktualizowane mody: {count}",
 			"updateSuccess": "Zaktualizowano „{id}”"
 		},
 		"theme": {

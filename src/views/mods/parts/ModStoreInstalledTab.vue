@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { IonBadge, IonButton, IonButtons, IonItem, IonLabel, IonList, IonNote, IonSpinner } from '@ionic/vue'
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { ModRegistry, type ModSource, type ModStatus } from '@/mods/modRegistry'
 import { safeManifest } from '@/mods/loader'
 import { askToReloadAfter } from '@/mods/reloadState'
 import { registerModTranslations } from '@/mods/registerModTranslations'
 import { modsService } from '@/db/tables/mods'
 import { checkForUpdates, getCharactersUsingMod, update, updateFromRegistry, remove } from '@/mods/installService'
-import { dependentsNote, turnOff, turnOffDependents, turnOn, withRequirements } from '@/extensions/withRequirements'
+import { dependentsNote, turnOff, turnOffDependents, turnOn, updateAll, withRequirements } from '@/extensions/withRequirements'
 import { confirmRemoveMod } from '@/utils/helpers/dialog'
 import { showErrorToast, showSuccessToast, showWarningToast } from '@/utils/helpers/toast'
 import useCharacter from '@/store/useCharacter'
@@ -30,6 +30,9 @@ interface ModRow {
 const rows = ref<ModRow[]>([])
 const busyId = ref<string | null>(null)
 const updatingId = ref<string | null>(null)
+const isUpdatingAll = ref(false)
+/** Mods from an address of their own cannot tell whether there is something new, so they are left to their own button. */
+const updateCount = computed(() => rows.value.filter(row => row.updateAvailable && row.source === 'registry').length)
 
 async function refresh() {
 	try {
@@ -117,6 +120,24 @@ async function updateMod(row: ModRow) {
 	}
 }
 
+async function updateEverything() {
+	isUpdatingAll.value = true
+	try {
+		const { updated, failed } = await askToReloadAfter(() => updateAll(id => (updatingId.value = id)))
+		if (failed.length) {
+			await showErrorToast('settings.mods.errors.action', { error: failed.map(one => `${one.name}: ${one.error}`).join('; ') })
+		} else if (updated.length) {
+			await showSuccessToast('settings.mods.updateAllSuccess', { count: updated.length })
+		}
+	} catch (e) {
+		await showErrorToast('settings.mods.errors.action', { error: e instanceof Error ? e.message : String(e) })
+	} finally {
+		isUpdatingAll.value = false
+		updatingId.value = null
+		await refresh()
+	}
+}
+
 async function removeMod(row: ModRow) {
 	const usedBy = await getCharactersUsingMod(row.id)
 	if (
@@ -154,6 +175,25 @@ async function removeMod(row: ModRow) {
 </script>
 
 <template>
+	<div
+		v-if="updateCount || isUpdatingAll"
+		class="px-4 pt-4"
+	>
+		<ion-button
+			expand="block"
+			data-testid="installed-mods-update-all"
+			:disabled="isUpdatingAll || !!busyId"
+			@click="updateEverything"
+		>
+			<ion-spinner
+				v-if="isUpdatingAll"
+				name="crescent"
+				class="me-2 size-4"
+				aria-hidden="true"
+			/>
+			{{ isUpdatingAll ? $t('settings.mods.detail.updating') : $t('settings.mods.actions.updateAll', { count: updateCount }) }}
+		</ion-button>
+	</div>
 	<ion-list
 		v-if="rows.length"
 		:inset="true"
@@ -177,7 +217,7 @@ async function removeMod(row: ModRow) {
 					<ion-button
 						v-if="row.status === 'errored'"
 						data-testid="installed-mod-retry"
-						:disabled="busyId === row.id"
+						:disabled="busyId === row.id || isUpdatingAll"
 						@click="retry(row)"
 					>
 						{{ $t('settings.mods.actions.retry') }}
@@ -185,7 +225,7 @@ async function removeMod(row: ModRow) {
 					<ion-button
 						v-else
 						data-testid="installed-mod-enable-toggle"
-						:disabled="busyId === row.id"
+						:disabled="busyId === row.id || isUpdatingAll"
 						@click="toggleEnabled(row)"
 					>
 						{{ $t(row.status === 'disabled' ? 'settings.mods.actions.enable' : 'settings.mods.actions.disable') }}
@@ -193,7 +233,7 @@ async function removeMod(row: ModRow) {
 					<ion-button
 						v-if="row.updateAvailable"
 						data-testid="installed-mod-update"
-						:disabled="busyId === row.id"
+						:disabled="busyId === row.id || isUpdatingAll"
 						@click="updateMod(row)"
 					>
 						<ion-spinner
@@ -207,7 +247,7 @@ async function removeMod(row: ModRow) {
 					<ion-button
 						color="danger"
 						data-testid="installed-mod-remove"
-						:disabled="busyId === row.id"
+						:disabled="busyId === row.id || isUpdatingAll"
 						@click="removeMod(row)"
 					>
 						{{ $t('settings.mods.actions.remove') }}

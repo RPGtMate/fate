@@ -50,7 +50,6 @@
 		"your-characters": "Jouw personages"
 	},
 	"common": {
-		"rules": "Regels",
 		"actions": {
 			"add": "Toevoegen",
 			"back": "Terug",
@@ -79,6 +78,7 @@
 			"remove-named": "Weet je zeker dat je \"{value}\" wilt verwijderen?"
 		},
 		"or": "of",
+		"rules": "Regels",
 		"state": {
 			"disabled": "Uitgeschakeld",
 			"enabled": "Ingeschakeld"
@@ -248,21 +248,14 @@
 		},
 		"language": "Taal",
 		"mods": {
-			"needs": {
-				"off": "We schakelen ook alles uit wat van deze mod afhangt: {mods}",
-				"on": "We schakelen ook alles in wat deze mod nodig heeft: {mods}",
-				"get": "We installeren ook alles wat deze mod nodig heeft: {mods}",
-				"back": "Ook inschakelen wat afhankelijk is van deze mod? {mods}"
-			},
-			"extensions": "Uitbreidingen",
-			"moreRules": "Meer regels: in de modwinkel",
 			"actions": {
 				"disable": "Uitschakelen",
 				"enable": "Inschakelen",
 				"remove": "Verwijderen",
 				"removeAnyway": "Toch verwijderen",
 				"retry": "Opnieuw proberen",
-				"update": "Bijwerken"
+				"update": "Bijwerken",
+				"updateAll": "Alles bijwerken ({count})"
 			},
 			"blocked": "\"{id}\" is uitgeschakeld — deze versie is als onveilig gemarkeerd. Controleer de Mod Store op een update.",
 			"browse": {
@@ -297,7 +290,15 @@
 				"list": "Kon geïnstalleerde mods niet laden. {error}",
 				"uninstallPartial": "Verwijderd, maar de mod kon zijn gegevens niet opruimen bij: {characters}"
 			},
+			"extensions": "Uitbreidingen",
 			"installSuccess": "\"{id}\" geïnstalleerd",
+			"moreRules": "Meer regels: in de modwinkel",
+			"needs": {
+				"back": "Ook inschakelen wat afhankelijk is van deze mod? {mods}",
+				"get": "We installeren ook alles wat deze mod nodig heeft: {mods}",
+				"off": "We schakelen ook alles uit wat van deze mod afhangt: {mods}",
+				"on": "We schakelen ook alles in wat deze mod nodig heeft: {mods}"
+			},
 			"reloadPrompt": {
 				"later": "Later",
 				"message": "Wijzigingen in mods worden actief nadat de app opnieuw is gestart.",
@@ -324,6 +325,7 @@
 				"installed": "Geïnstalleerd"
 			},
 			"title": "Mods",
+			"updateAllSuccess": "Mods bijgewerkt: {count}",
 			"updateSuccess": "\"{id}\" bijgewerkt"
 		},
 		"theme": {
