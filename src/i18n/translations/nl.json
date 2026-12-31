@@ -212,6 +212,17 @@
 			},
 			"source-code": "Broncode",
 			"title": "Over de app",
+			"update": {
+				"auto": "Bij het opstarten controleren op updates",
+				"available": "Versie {value} is beschikbaar",
+				"check": "Controleren op updates",
+				"failed": "De update kon niet worden geïnstalleerd",
+				"later": "Later",
+				"loading": "Downloaden: {value}%",
+				"none": "De app is up-to-date",
+				"offline": "De updatepagina is niet bereikbaar",
+				"title": "Updates"
+			},
 			"version": "Versie"
 		},
 		"developer": {

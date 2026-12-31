@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Effective Date:** 7 September 2026
+**Effective Date:** 31 December 2026
 
 ## 1. Introduction
 
@@ -10,7 +10,7 @@ Welcome to "Assistant for Fate" ("the App"). Your privacy is important to us. Th
 
 The App does not collect any personal data from users. We do not request, store, or transmit any personal information such as names, email addresses, or contact details. Your characters and settings never leave your device.
 
-The App does connect to the internet for one purpose only: downloading optional community mods and their catalog, as described in Section 5. These requests never include your character data, your settings, or any personal information.
+The App does connect to the internet for two purposes only: downloading optional community mods and their catalog, and looking for a newer version of the App itself, as described in Section 5. These requests never include your character data, your settings, or any personal information.
 
 ## 3. Data Storage
 
@@ -27,6 +27,7 @@ The App supports optional, community-created mods. To make them available, the A
 - **Mod catalog refresh (automatic):** when the App starts, it downloads the public mod catalog from the official mod registry, hosted on GitHub Pages (`stanislavsonder.github.io/fate-mods`). This keeps the Mod Store listing up to date.
 - **Mod Store browsing (on your action):** opening a mod's page in the Mod Store downloads that mod's description from the same registry.
 - **Mod installation (on your action):** installing a mod — from the Mod Store or from a URL you provide yourself — downloads the mod's files (its manifest, code bundle, and translations) from the registry or from that URL.
+- **App updates (automatic, can be switched off):** when the App starts, it downloads a small file with the number of the newest version from GitHub. The new version itself is downloaded only if you agree.
 
 These are ordinary download requests. They carry no character data, no settings, and no identifiers added by the App. As with any internet connection, the hosting provider (GitHub, or the host of a URL you provide) can technically see standard connection metadata such as your IP address; this is governed by that provider's own privacy policy, not by us.
 

@@ -14,6 +14,7 @@
 		1px 1px 0 var(--color-secondary);
 }
 
+ion-alert.app-update-alert::part(message),
 ion-alert.remove-mod-alert::part(message) {
 	white-space: pre-line;
 }

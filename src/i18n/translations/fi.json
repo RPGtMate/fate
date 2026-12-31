@@ -212,6 +212,17 @@
 			},
 			"source-code": "Lähdekoodi",
 			"title": "Tietoa sovelluksesta",
+			"update": {
+				"auto": "Tarkista päivitykset käynnistettäessä",
+				"available": "Versio {value} on saatavilla",
+				"check": "Tarkista päivitykset",
+				"failed": "Päivitystä ei voitu asentaa",
+				"later": "Myöhemmin",
+				"loading": "Ladataan: {value} %",
+				"none": "Sovellus on ajan tasalla",
+				"offline": "Päivityssivuun ei saatu yhteyttä",
+				"title": "Päivitykset"
+			},
 			"version": "Versio"
 		},
 		"developer": {

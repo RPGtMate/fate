@@ -212,6 +212,17 @@
 			},
 			"source-code": "소스 코드",
 			"title": "앱 정보",
+			"update": {
+				"auto": "시작할 때마다 업데이트 확인",
+				"available": "{value} 버전을 사용할 수 있습니다",
+				"check": "업데이트 확인",
+				"failed": "업데이트를 설치하지 못했습니다",
+				"later": "나중에",
+				"loading": "다운로드 중: {value}%",
+				"none": "최신 버전입니다",
+				"offline": "업데이트 페이지에 연결하지 못했습니다",
+				"title": "업데이트"
+			},
 			"version": "버전"
 		},
 		"developer": {

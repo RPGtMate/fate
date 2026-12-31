@@ -212,6 +212,17 @@
 			},
 			"source-code": "源代码",
 			"title": "关于应用",
+			"update": {
+				"auto": "每次启动时检查更新",
+				"available": "发现新版本 {value}",
+				"check": "检查更新",
+				"failed": "更新安装失败",
+				"later": "稍后",
+				"loading": "正在下载：{value}%",
+				"none": "已是最新版本",
+				"offline": "无法访问更新页面",
+				"title": "更新"
+			},
 			"version": "版本"
 		},
 		"developer": {

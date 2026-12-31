@@ -1,6 +1,6 @@
 # Sera ya Faragha
 
-**Tarehe ya Kuanza Kutumika:** 7 Septemba 2026
+**Tarehe ya Kuanza Kutumika:** 31 Desemba 2026
 
 ## 1. Utangulizi
 
@@ -10,7 +10,7 @@ Karibu kwenye "Assistant for Fate" ("Programu"). Faragha yako ni muhimu kwetu. S
 
 Programu haikusanyi data yoyote ya kibinafsi kutoka kwa watumiaji. Hatuombi, kuhifadhi, au kuhamisha taarifa zozote za kibinafsi kama majina, anwani za barua pepe, au maelezo ya mawasiliano. Wahusika na mipangilio yako haviondoki kamwe kwenye kifaa chako.
 
-Programu inaunganishwa na mtandao kwa kusudi moja tu: kupakua mods za hiari za jumuiya na katalogi yake, kama ilivyoelezwa katika Kifungu cha 5. Maombi haya hayajumuishi kamwe data ya wahusika wako, mipangilio yako, au taarifa yoyote ya kibinafsi.
+Programu huunganishwa na intaneti kwa madhumuni mawili tu: kupakua nyongeza za hiari zilizoundwa na jumuiya ya wachezaji pamoja na katalogi yazo, na kuangalia kama kuna toleo jipya zaidi la programu yenyewe, kama ilivyoelezwa katika Sehemu ya 5. Maombi haya hayajumuishi kamwe data ya mhusika wako wa mchezo, mipangilio yako, au taarifa zozote za kibinafsi.
 
 ## 3. Hifadhi ya Data
 
@@ -27,6 +27,7 @@ Programu inasaidia mods za hiari zilizoundwa na jumuiya. Ili kuzifanya zipatikan
 - **Usasishaji wa katalogi ya mods (kiotomatiki):** Programu inapoanza, inapakua katalogi ya umma ya mods kutoka kwenye rejista rasmi ya mods, iliyowekwa kwenye GitHub Pages (`stanislavsonder.github.io/fate-mods`). Hii huweka orodha ya Mod Store ikiwa ya kisasa.
 - **Kuvinjari Mod Store (kwa hatua yako):** kufungua ukurasa wa mod katika Mod Store hupakua maelezo ya mod hiyo kutoka kwenye rejista hiyo hiyo.
 - **Usakinishaji wa mod (kwa hatua yako):** kusakinisha mod — kutoka Mod Store au kutoka URL unayotoa mwenyewe — hupakua faili za mod (manifesti yake, kifurushi cha msimbo, na tafsiri) kutoka kwenye rejista au kutoka URL hiyo.
+- **Masasisho ya programu (ya kiotomatiki, yanaweza kuzimwa):** programu inapoanza, hupakua kutoka GitHub faili dogo lenye nambari ya toleo jipya zaidi. Toleo jipya lenyewe hupakuliwa tu kwa idhini yako.
 
 Haya ni maombi ya kawaida ya kupakua. Hayabebi data ya wahusika, mipangilio, au vitambulisho vyovyote vilivyoongezwa na Programu. Kama ilivyo kwa muunganisho wowote wa mtandao, mtoa huduma wa uwekaji (GitHub, au mwenyeji wa URL unayotoa) kiufundi anaweza kuona metadata za kawaida za muunganisho kama anwani yako ya IP; hili linadhibitiwa na sera ya faragha ya mtoa huduma huyo, si yetu.
 

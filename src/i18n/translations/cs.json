@@ -212,6 +212,17 @@
 			},
 			"source-code": "Zdrojový kód",
 			"title": "O aplikaci",
+			"update": {
+				"auto": "Vyhledávat aktualizace při spuštění",
+				"available": "Je k dispozici verze {value}",
+				"check": "Vyhledat aktualizace",
+				"failed": "Aktualizaci se nepodařilo nainstalovat",
+				"later": "Později",
+				"loading": "Stahování: {value} %",
+				"none": "Aplikace je aktuální",
+				"offline": "Stránku aktualizací se nepodařilo načíst",
+				"title": "Aktualizace"
+			},
 			"version": "Verze"
 		},
 		"developer": {

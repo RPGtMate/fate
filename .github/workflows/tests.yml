@@ -8,7 +8,7 @@ on:
 
 jobs:
   version-bump:
-    # This fork numbers its versions in another way (2.0.1-table.18).
+    # This fork numbers its versions in another way (2.0.1-table.20).
     if: github.repository == 'Stanislavsonder/fate'
     runs-on: ubuntu-latest
     steps:

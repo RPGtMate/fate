@@ -212,6 +212,17 @@
 			},
 			"source-code": "Code source",
 			"title": "À propos de l'application",
+			"update": {
+				"auto": "Rechercher des mises à jour au démarrage",
+				"available": "La version {value} est disponible",
+				"check": "Rechercher des mises à jour",
+				"failed": "Impossible d’installer la mise à jour",
+				"later": "Plus tard",
+				"loading": "Téléchargement : {value} %",
+				"none": "L’application est à jour",
+				"offline": "Impossible d’accéder à la page des mises à jour",
+				"title": "Mises à jour"
+			},
 			"version": "Version"
 		},
 		"developer": {

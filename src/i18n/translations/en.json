@@ -212,6 +212,17 @@
 			},
 			"source-code": "Source code",
 			"title": "About the app",
+			"update": {
+				"auto": "Look for updates at each start",
+				"available": "Version {value} is available",
+				"check": "Check for updates",
+				"failed": "The update could not be installed",
+				"later": "Later",
+				"loading": "Loading: {value} %",
+				"none": "This is the newest version",
+				"offline": "The update page could not be reached",
+				"title": "Updates"
+			},
 			"version": "Version"
 		},
 		"developer": {

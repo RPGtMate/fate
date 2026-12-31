@@ -212,6 +212,17 @@
 			},
 			"source-code": "Källkod",
 			"title": "Om appen",
+			"update": {
+				"auto": "Sök efter uppdateringar vid start",
+				"available": "Version {value} är tillgänglig",
+				"check": "Sök efter uppdateringar",
+				"failed": "Det gick inte att installera uppdateringen",
+				"later": "Senare",
+				"loading": "Hämtar: {value} %",
+				"none": "Appen är uppdaterad",
+				"offline": "Det gick inte att nå uppdateringssidan",
+				"title": "Uppdateringar"
+			},
 			"version": "Version"
 		},
 		"developer": {

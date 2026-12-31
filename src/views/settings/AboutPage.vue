@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IonPage, IonItem, IonNote, IonLabel, IonIcon, IonList, IonContent, IonHeader, IonToolbar, IonBackButton, IonButtons, IonTitle } from '@ionic/vue'
+import { IonPage, IonItem, IonNote, IonLabel, IonIcon, IonList, IonContent, IonHeader, IonToolbar, IonBackButton, IonButtons, IonTitle, IonToggle } from '@ionic/vue'
 import { version, author } from '@/../package.json'
 import { openOutline } from 'ionicons/icons'
 import { isIos } from '@/utils/helpers/platform'
@@ -7,6 +7,8 @@ import { ROUTES } from '@/router'
 import { onMounted, ref } from 'vue'
 import { Capacitor } from '@capacitor/core'
 import { App as CapApp } from '@capacitor/app'
+import useAppUpdate from '@/composables/useAppUpdate'
+import { canUpdate, setWantsUpdates, wantsUpdates } from '@/utils/helpers/appUpdate'
 
 const ABOUT_APP = {
 	version,
@@ -26,6 +28,12 @@ const ABOUT_APP = {
 	legal: {
 		url: ROUTES.SETTINGS_LEGAL
 	}
+}
+const { lookForUpdate } = useAppUpdate()
+const autoUpdate = ref(wantsUpdates())
+function toggleAutoUpdate(on: boolean) {
+	autoUpdate.value = on
+	setWantsUpdates(on)
 }
 /** On a phone the version of the installed file, such as 2.0.1-table.15. */
 const installed = ref<string>(version)
@@ -119,6 +127,26 @@ onMounted(async () => {
 							:icon="openOutline"
 						/>
 					</ion-note>
+				</ion-item>
+			</ion-list>
+			<ion-list
+				v-if="canUpdate()"
+				:inset="true"
+				data-testid="app-updates"
+			>
+				<ion-item>
+					<ion-toggle
+						:checked="autoUpdate"
+						@ion-change="toggleAutoUpdate($event.detail.checked)"
+						>{{ $t('settings.about-app.update.auto') }}</ion-toggle
+					>
+				</ion-item>
+				<ion-item
+					button
+					:detail="false"
+					@click="lookForUpdate(true)"
+				>
+					<ion-label color="primary">{{ $t('settings.about-app.update.check') }}</ion-label>
 				</ion-item>
 			</ion-list>
 		</ion-content>

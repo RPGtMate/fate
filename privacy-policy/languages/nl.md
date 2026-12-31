@@ -1,6 +1,6 @@
 # Privacybeleid
 
-**Ingangsdatum:** 7 september 2026
+**Ingangsdatum:** 31 december 2026
 
 ## 1. Introductie
 
@@ -10,7 +10,7 @@ Welkom bij "Assistant for Fate" ("de App"). Uw privacy is belangrijk voor ons. D
 
 De App verzamelt geen persoonlijke gegevens van gebruikers. We vragen, bewaren of verzenden geen persoonlijke informatie zoals namen, e-mailadressen of contactgegevens. Uw personages en instellingen verlaten nooit uw apparaat.
 
-De App maakt voor één doel verbinding met internet: het downloaden van optionele community-mods en hun catalogus, zoals beschreven in Sectie 5. Deze verzoeken bevatten nooit uw personagegegevens, uw instellingen of persoonlijke informatie.
+De app maakt slechts voor twee doeleinden verbinding met internet: om optionele mods van de community en de bijbehorende catalogus te downloaden en om te controleren of er een nieuwere versie van de app zelf beschikbaar is, zoals beschreven in paragraaf 5. Deze verzoeken bevatten nooit gegevens over uw personage, uw instellingen of persoonlijke informatie.
 
 ## 3. Gegevensopslag
 
@@ -27,6 +27,7 @@ De App ondersteunt optionele, door de community gemaakte mods. Om deze beschikba
 - **Vernieuwing van de mod-catalogus (automatisch):** bij het opstarten downloadt de App de openbare mod-catalogus van het officiële mod-register, gehost op GitHub Pages (`stanislavsonder.github.io/fate-mods`). Dit houdt de vermeldingen in de Mod Store actueel.
 - **Bladeren in de Mod Store (op uw actie):** het openen van de pagina van een mod in de Mod Store downloadt de beschrijving van die mod van hetzelfde register.
 - **Mod-installatie (op uw actie):** het installeren van een mod — vanuit de Mod Store of vanaf een URL die u zelf opgeeft — downloadt de bestanden van de mod (het manifest, het codepakket en de vertalingen) van het register of van die URL.
+- **App-updates (automatisch, kunnen worden uitgeschakeld):** bij het opstarten downloadt de app een klein bestand van GitHub met het nummer van de nieuwste versie. De nieuwe versie zelf wordt alleen met uw toestemming gedownload.
 
 Dit zijn gewone downloadverzoeken. Ze bevatten geen personagegegevens, geen instellingen en geen door de App toegevoegde identificatoren. Zoals bij elke internetverbinding kan de hostingprovider (GitHub, of de host van een URL die u opgeeft) technisch gezien standaard verbindingsmetadata zien, zoals uw IP-adres; dit valt onder het eigen privacybeleid van die provider, niet onder het onze.
 

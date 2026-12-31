@@ -1,6 +1,6 @@
 # Datenschutzrichtlinie
 
-**Gültigkeitsdatum:** 7. September 2026
+**Gültigkeitsdatum:** 31. Dezember 2026
 
 ## 1. Einführung
 
@@ -10,7 +10,7 @@ Willkommen bei "Assistant for Fate" ("der App"). Ihre Privatsphäre ist uns wich
 
 Die App sammelt keine persönlichen Daten von Nutzern. Wir fordern, speichern oder übertragen keine persönlichen Informationen wie Namen, E-Mail-Adressen oder Kontaktdaten. Ihre Charaktere und Einstellungen verlassen niemals Ihr Gerät.
 
-Die App stellt aus genau einem Grund eine Internetverbindung her: zum Herunterladen optionaler Community-Mods und ihres Katalogs, wie in Abschnitt 5 beschrieben. Diese Anfragen enthalten niemals Ihre Charakterdaten, Ihre Einstellungen oder persönliche Informationen.
+Die App stellt nur zu zwei Zwecken eine Verbindung zum Internet her: um optionale Mods aus der Community und deren Katalog herunterzuladen und um nach einer neueren Version der App selbst zu suchen, wie in Abschnitt 5 beschrieben. Diese Anfragen enthalten niemals die Daten Ihres Spielcharakters, Ihre Einstellungen oder personenbezogene Daten.
 
 ## 3. Datenspeicherung
 
@@ -27,6 +27,7 @@ Die App unterstützt optionale, von der Community erstellte Mods. Um sie verfüg
 - **Aktualisierung des Mod-Katalogs (automatisch):** Beim Start der App wird der öffentliche Mod-Katalog von der offiziellen Mod-Registry heruntergeladen, gehostet auf GitHub Pages (`stanislavsonder.github.io/fate-mods`). So bleibt die Auflistung im Mod Store aktuell.
 - **Durchsuchen des Mod Store (durch Ihre Aktion):** Das Öffnen der Seite eines Mods im Mod Store lädt dessen Beschreibung von derselben Registry herunter.
 - **Mod-Installation (durch Ihre Aktion):** Das Installieren eines Mods — aus dem Mod Store oder von einer selbst angegebenen URL — lädt die Dateien des Mods (Manifest, Code-Bundle und Übersetzungen) von der Registry oder von dieser URL herunter.
+- **App-Updates (automatisch, deaktivierbar):** beim Start lädt die App von GitHub eine kleine Datei mit der Nummer der neuesten Version herunter. Die neue Version selbst wird nur mit Ihrer Zustimmung heruntergeladen.
 
 Dies sind gewöhnliche Download-Anfragen. Sie enthalten keine Charakterdaten, keine Einstellungen und keine von der App hinzugefügten Kennungen. Wie bei jeder Internetverbindung kann der Hosting-Anbieter (GitHub oder der Host einer von Ihnen angegebenen URL) technisch bedingt Standard-Verbindungsmetadaten wie Ihre IP-Adresse sehen; dies unterliegt der eigenen Datenschutzrichtlinie dieses Anbieters, nicht der unseren.
 

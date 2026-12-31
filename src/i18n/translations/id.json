@@ -212,6 +212,17 @@
 			},
 			"source-code": "Kode Sumber",
 			"title": "Tentang Aplikasi",
+			"update": {
+				"auto": "Periksa pembaruan setiap kali aplikasi dibuka",
+				"available": "Versi {value} tersedia",
+				"check": "Periksa pembaruan",
+				"failed": "Pembaruan tidak dapat diinstal",
+				"later": "Nanti",
+				"loading": "Mengunduh: {value}%",
+				"none": "Anda menggunakan versi terbaru",
+				"offline": "Halaman pembaruan tidak dapat diakses",
+				"title": "Pembaruan"
+			},
 			"version": "Versi"
 		},
 		"developer": {

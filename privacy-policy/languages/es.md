@@ -1,6 +1,6 @@
 # Política de Privacidad
 
-**Fecha de entrada en vigor:** 7 de septiembre de 2026
+**Fecha de entrada en vigor:** 31 de diciembre de 2026
 
 ## 1. Introducción
 
@@ -10,7 +10,7 @@ Bienvenido a "Assistant for Fate" ("la Aplicación"). Su privacidad es important
 
 La Aplicación no recopila ningún dato personal de los usuarios. No solicitamos, almacenamos ni transmitimos ninguna información personal como nombres, direcciones de correo electrónico o datos de contacto. Sus personajes y su configuración nunca salen de su dispositivo.
 
-La Aplicación se conecta a internet con un único propósito: descargar mods de la comunidad opcionales y su catálogo, como se describe en la Sección 5. Estas solicitudes nunca incluyen sus datos de personaje, su configuración ni ninguna información personal.
+La aplicación se conecta a internet únicamente con dos fines: descargar mods opcionales de la comunidad y su catálogo, y comprobar si hay una versión más reciente de la propia aplicación, tal como se describe en la sección 5. Estas solicitudes nunca incluyen los datos de su personaje, su configuración ni información personal de ningún tipo.
 
 ## 3. Almacenamiento de Datos
 
@@ -27,6 +27,7 @@ La Aplicación admite mods opcionales creados por la comunidad. Para ponerlos a 
 - **Actualización del catálogo de mods (automática):** al iniciarse, la Aplicación descarga el catálogo público de mods desde el registro oficial de mods, alojado en GitHub Pages (`stanislavsonder.github.io/fate-mods`). Esto mantiene actualizado el listado de la Mod Store.
 - **Exploración de la Mod Store (por acción suya):** al abrir la página de un mod en la Mod Store se descarga la descripción de ese mod desde el mismo registro.
 - **Instalación de un mod (por acción suya):** instalar un mod —desde la Mod Store o desde una URL que usted mismo proporcione— descarga los archivos del mod (su manifiesto, su paquete de código y sus traducciones) desde el registro o desde esa URL.
+- **Actualizaciones de la aplicación (automáticas, se pueden desactivar):** al iniciarse, la aplicación descarga de GitHub un archivo pequeño que contiene el número de la versión más reciente. La nueva versión en sí solo se descarga con su consentimiento.
 
 Estas son solicitudes de descarga ordinarias. No incluyen datos de personaje, configuración ni identificadores añadidos por la Aplicación. Como con cualquier conexión a internet, el proveedor de alojamiento (GitHub, o el host de una URL que usted proporcione) puede técnicamente ver metadatos de conexión estándar, como su dirección IP; esto se rige por la política de privacidad propia de dicho proveedor, no por la nuestra.
 

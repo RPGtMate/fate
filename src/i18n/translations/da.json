@@ -212,6 +212,17 @@
 			},
 			"source-code": "Kildekode",
 			"title": "Om appen",
+			"update": {
+				"auto": "Søg efter opdateringer ved opstart",
+				"available": "Version {value} er tilgængelig",
+				"check": "Søg efter opdateringer",
+				"failed": "Kunne ikke installere opdateringen",
+				"later": "Senere",
+				"loading": "Downloader: {value} %",
+				"none": "Appen er opdateret",
+				"offline": "Kunne ikke få adgang til opdateringssiden",
+				"title": "Opdateringer"
+			},
 			"version": "Version"
 		},
 		"developer": {

@@ -1,6 +1,6 @@
 # Informativa sulla Privacy
 
-**Data di entrata in vigore:** 7 settembre 2026
+**Data di entrata in vigore:** 31 dicembre 2026
 
 ## 1. Introduzione
 
@@ -10,7 +10,7 @@ Benvenuto su "Assistant for Fate" ("l'App"). La tua privacy è importante per no
 
 L'App non raccoglie alcun dato personale degli utenti. Non richiediamo, memorizziamo o trasmettiamo informazioni personali come nomi, indirizzi email o dati di contatto. I tuoi personaggi e le tue impostazioni non lasciano mai il tuo dispositivo.
 
-L'App si connette a internet per un unico scopo: scaricare le mod comunitarie opzionali e il loro catalogo, come descritto nella Sezione 5. Queste richieste non includono mai i tuoi dati dei personaggi, le tue impostazioni o informazioni personali.
+L’app si connette a Internet esclusivamente per due scopi: scaricare le mod facoltative create dalla comunità e il relativo catalogo, e verificare la disponibilità di una versione più recente dell’app stessa, come descritto nella sezione 5. Queste richieste non includono mai i dati del suo personaggio, le sue impostazioni o informazioni personali di alcun tipo.
 
 ## 3. Archiviazione dei Dati
 
@@ -27,6 +27,7 @@ L'App supporta mod opzionali create dalla community. Per renderle disponibili, l
 - **Aggiornamento del catalogo delle mod (automatico):** all'avvio, l'App scarica il catalogo pubblico delle mod dal registro ufficiale delle mod, ospitato su GitHub Pages (`stanislavsonder.github.io/fate-mods`). Questo mantiene aggiornato l'elenco del Mod Store.
 - **Navigazione nel Mod Store (in seguito a una tua azione):** aprire la pagina di una mod nel Mod Store scarica la descrizione di quella mod dallo stesso registro.
 - **Installazione di una mod (in seguito a una tua azione):** installare una mod — dal Mod Store o da un URL fornito da te — scarica i file della mod (il suo manifest, il pacchetto di codice e le traduzioni) dal registro o da quell'URL.
+- **Aggiornamenti dell’app (automatici, disattivabili):** all’avvio, l’app scarica da GitHub un piccolo file contenente il numero della versione più recente. La nuova versione vera e propria viene scaricata solo con il suo consenso.
 
 Si tratta di normali richieste di download. Non contengono dati dei personaggi, impostazioni o identificatori aggiunti dall'App. Come per qualsiasi connessione a internet, il fornitore di hosting (GitHub, o l'host di un URL che fornisci tu) può tecnicamente vedere metadati di connessione standard come il tuo indirizzo IP; questo è regolato dall'informativa sulla privacy di quel fornitore, non dalla nostra.
 

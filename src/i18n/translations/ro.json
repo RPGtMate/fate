@@ -212,6 +212,17 @@
 			},
 			"source-code": "Cod sursă",
 			"title": "Despre aplicație",
+			"update": {
+				"auto": "Caută actualizări la pornire",
+				"available": "Versiunea {value} este disponibilă",
+				"check": "Caută actualizări",
+				"failed": "Actualizarea nu a putut fi instalată",
+				"later": "Mai târziu",
+				"loading": "Se descarcă: {value}%",
+				"none": "Aplicația este la zi",
+				"offline": "Pagina de actualizări nu a putut fi accesată",
+				"title": "Actualizări"
+			},
 			"version": "Versiune"
 		},
 		"developer": {

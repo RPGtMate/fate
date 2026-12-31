@@ -1,6 +1,6 @@
 # Personvernerklæring
 
-**Ikrafttredelsesdato:** 7. september 2026
+**Ikrafttredelsesdato:** 31. desember 2026
 
 ## 1. Introduksjon
 
@@ -10,7 +10,7 @@ Velkommen til "Assistant for Fate" ("Appen"). Din personvern er viktig for oss. 
 
 Appen samler ikke inn noen personopplysninger fra brukere. Vi ber ikke om, lagrer eller overfører noen personlige opplysninger som navn, e-postadresser eller kontaktinformasjon. Karakterene og innstillingene dine forlater aldri enheten din.
 
-Appen kobler seg til internett for ett formål alene: å laste ned valgfrie community-mods og katalogen deres, som beskrevet i punkt 5. Disse forespørslene inneholder aldri karakterdataene dine, innstillingene dine eller noen personlig informasjon.
+Appen kobler seg til internett kun for to formål: å laste ned valgfrie modifikasjoner laget av spillere og katalogen over dem, og å se etter en nyere versjon av selve appen, som beskrevet i avsnitt 5. Disse forespørslene inneholder aldri data om spillfiguren din, innstillingene dine eller personopplysninger.
 
 ## 3. Databehandling
 
@@ -27,6 +27,7 @@ Appen støtter valgfrie mods laget av community. For å gjøre dem tilgjengelige
 - **Oppdatering av mod-katalogen (automatisk):** når Appen starter, laster den ned den offentlige mod-katalogen fra det offisielle mod-registeret, som er hostet på GitHub Pages (`stanislavsonder.github.io/fate-mods`). Dette holder oversikten i Mod Store oppdatert.
 - **Utforsking av Mod Store (ved din handling):** å åpne siden til en mod i Mod Store laster ned beskrivelsen av den moden fra det samme registeret.
 - **Installasjon av mod (ved din handling):** å installere en mod — fra Mod Store eller fra en URL du selv oppgir — laster ned filene til moden (manifestet, kodepakken og oversettelsene) fra registeret eller fra den URL-en.
+- **Appoppdateringer (automatiske, kan slås av):** når appen starter, laster den ned en liten fil fra GitHub med nummeret på den nyeste versjonen. Selve den nye versjonen lastes bare ned hvis du godkjenner det.
 
 Dette er vanlige nedlastingsforespørsler. De inneholder ingen karakterdata, ingen innstillinger og ingen identifikatorer lagt til av Appen. Som ved enhver internettforbindelse kan hostingleverandøren (GitHub, eller hosten av en URL du oppgir) teknisk sett se standard tilkoblingsmetadata, som IP-adressen din; dette reguleres av den leverandørens egen personvernerklæring, ikke av vår.
 

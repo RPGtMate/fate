@@ -212,6 +212,17 @@
 			},
 			"source-code": "Msimbo wa Chanzo",
 			"title": "Kuhusu Programu",
+			"update": {
+				"auto": "Angalia masasisho kila unapofungua programu",
+				"available": "Toleo la {value} linapatikana",
+				"check": "Angalia masasisho",
+				"failed": "Imeshindikana kusakinisha sasisho",
+				"later": "Baadaye",
+				"loading": "Inapakua: {value}%",
+				"none": "Hili ndilo toleo jipya zaidi",
+				"offline": "Imeshindikana kufikia ukurasa wa masasisho",
+				"title": "Masasisho"
+			},
 			"version": "Toleo"
 		},
 		"developer": {

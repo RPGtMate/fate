@@ -1,6 +1,6 @@
 # Politica de Confidențialitate
 
-**Data intrării în vigoare:** 7 septembrie 2026
+**Data intrării în vigoare:** 31 decembrie 2026
 
 ## 1. Introducere
 
@@ -10,7 +10,7 @@ Bine ați venit la "Assistant for Fate" ("Aplicația"). Confidențialitatea dumn
 
 Aplicația nu colectează date personale ale utilizatorilor. Nu solicităm, nu stocăm și nu transmitem informații personale precum nume, adrese de e-mail sau date de contact. Personajele și setările dumneavoastră nu părăsesc niciodată dispozitivul dumneavoastră.
 
-Aplicația se conectează la internet într-un singur scop: descărcarea mod-urilor opționale create de comunitate și a catalogului acestora, așa cum este descris în Secțiunea 5. Aceste solicitări nu includ niciodată datele personajelor dumneavoastră, setările dumneavoastră sau orice informație personală.
+Aplicația se conectează la internet doar în două scopuri: pentru a descărca moduri opționale create de comunitate și catalogul acestora și pentru a verifica dacă există o versiune mai nouă a aplicației în sine, conform descrierii din secțiunea 5. Aceste solicitări nu includ niciodată datele personajului dumneavoastră, setările dumneavoastră sau informații personale de orice fel.
 
 ## 3. Stocarea Datelor
 
@@ -27,6 +27,7 @@ Aplicația acceptă mod-uri opționale create de comunitate. Pentru a le pune la
 - **Actualizarea catalogului de mod-uri (automată):** la pornirea Aplicației, aceasta descarcă catalogul public de mod-uri de la registrul oficial de mod-uri, găzduit pe GitHub Pages (`stanislavsonder.github.io/fate-mods`). Astfel, lista din Mod Store rămâne actualizată.
 - **Navigarea în Mod Store (în urma acțiunii dumneavoastră):** deschiderea paginii unui mod în Mod Store descarcă descrierea acelui mod din același registru.
 - **Instalarea unui mod (în urma acțiunii dumneavoastră):** instalarea unui mod — din Mod Store sau de la un URL furnizat de dumneavoastră — descarcă fișierele mod-ului (manifestul, pachetul de cod și traducerile) din registru sau de la acel URL.
+- **Actualizări ale aplicației (automate, pot fi dezactivate):** la pornire, aplicația descarcă de pe GitHub un fișier mic care conține numărul celei mai recente versiuni. Noua versiune în sine este descărcată numai cu acordul dumneavoastră.
 
 Acestea sunt solicitări obișnuite de descărcare. Ele nu conțin date ale personajelor, setări sau identificatori adăugați de Aplicație. Ca în cazul oricărei conexiuni la internet, furnizorul de găzduire (GitHub, sau gazda unui URL pe care îl furnizați) poate vedea tehnic metadate standard de conexiune, precum adresa dumneavoastră IP; acest lucru este guvernat de propria politică de confidențialitate a furnizorului respectiv, nu de a noastră.
 

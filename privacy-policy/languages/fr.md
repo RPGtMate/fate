@@ -1,6 +1,6 @@
 # Politique de Confidentialité
 
-**Date d'entrée en vigueur :** 7 septembre 2026
+**Date d'entrée en vigueur :** 31 décembre 2026
 
 ## 1. Introduction
 
@@ -10,7 +10,7 @@ Bienvenue sur "Assistant for Fate" ("l'Application"). Votre confidentialité est
 
 L'Application ne collecte aucune donnée personnelle des utilisateurs. Nous ne demandons, ne stockons ni ne transmettons aucune information personnelle telle que des noms, adresses e-mail ou coordonnées. Vos personnages et vos paramètres ne quittent jamais votre appareil.
 
-L'Application se connecte à Internet dans un seul but : télécharger les mods communautaires optionnels et leur catalogue, comme décrit à la Section 5. Ces requêtes n'incluent jamais vos données de personnage, vos paramètres ou toute information personnelle.
+L’application se connecte à Internet à deux fins seulement : télécharger des mods facultatifs créés par la communauté ainsi que leur catalogue, et vérifier si une version plus récente de l’application elle-même est disponible, comme décrit dans la section 5. Ces requêtes ne contiennent jamais les données de votre personnage, vos paramètres ni aucune information personnelle.
 
 ## 3. Stockage des Données
 
@@ -27,6 +27,7 @@ L'Application prend en charge des mods optionnels créés par la communauté. Po
 - **Actualisation du catalogue de mods (automatique) :** au démarrage de l'Application, elle télécharge le catalogue public des mods depuis le registre officiel des mods, hébergé sur GitHub Pages (`stanislavsonder.github.io/fate-mods`). Cela permet de tenir à jour la liste de la Mod Store.
 - **Navigation dans la Mod Store (sur votre action) :** ouvrir la page d'un mod dans la Mod Store télécharge sa description depuis le même registre.
 - **Installation d'un mod (sur votre action) :** installer un mod — depuis la Mod Store ou depuis une URL que vous fournissez vous-même — télécharge les fichiers du mod (son manifeste, son paquet de code et ses traductions) depuis le registre ou depuis cette URL.
+- **Mises à jour de l’application (automatiques, désactivables) :** au démarrage, l’application télécharge depuis GitHub un petit fichier contenant le numéro de la version la plus récente. La nouvelle version elle-même n’est téléchargée qu’avec votre accord.
 
 Il s'agit de simples requêtes de téléchargement. Elles ne contiennent aucune donnée de personnage, aucun paramètre, ni aucun identifiant ajouté par l'Application. Comme pour toute connexion Internet, l'hébergeur (GitHub, ou l'hébergeur d'une URL que vous fournissez) peut techniquement voir des métadonnées de connexion standard telles que votre adresse IP ; cela relève de la politique de confidentialité propre à ce fournisseur, et non de la nôtre.
 

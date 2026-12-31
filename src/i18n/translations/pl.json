@@ -212,6 +212,17 @@
 			},
 			"source-code": "Kod źródłowy",
 			"title": "O aplikacji",
+			"update": {
+				"auto": "Sprawdzaj aktualizacje przy uruchamianiu",
+				"available": "Dostępna jest wersja {value}",
+				"check": "Sprawdź aktualizacje",
+				"failed": "Nie udało się zainstalować aktualizacji",
+				"later": "Później",
+				"loading": "Pobieranie: {value}%",
+				"none": "Aplikacja jest aktualna",
+				"offline": "Nie udało się otworzyć strony aktualizacji",
+				"title": "Aktualizacje"
+			},
 			"version": "Wersja"
 		},
 		"developer": {

@@ -19,6 +19,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(WindowBackgroundPlugin.class);
         registerPlugin(NearbyPlugin.class);
         registerPlugin(LocalAiPlugin.class);
+        registerPlugin(AppUpdatePlugin.class);
         super.onCreate(savedInstanceState);
         disableWebViewHttpCache();
 

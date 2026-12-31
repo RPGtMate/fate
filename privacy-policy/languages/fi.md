@@ -1,6 +1,6 @@
 # Tietosuojakäytäntö
 
-**Voimaantulopäivä:** 7. syyskuuta 2026
+**Voimaantulopäivä:** 31. joulukuuta 2026
 
 ## 1. Johdanto
 
@@ -10,7 +10,7 @@ Tervetuloa käyttämään "Assistant for Fate" -sovellusta ("Sovellus"). Yksityi
 
 Sovellus ei kerää käyttäjien henkilötietoja. Emme pyydä, tallenna tai välitä mitään henkilökohtaisia tietoja, kuten nimiä, sähköpostiosoitteita tai yhteystietoja. Hahmosi ja asetuksesi eivät koskaan poistu laitteeltasi.
 
-Sovellus muodostaa internetyhteyden vain yhtä tarkoitusta varten: valinnaisten yhteisömodien ja niiden luettelon lataamiseksi, kuten kohdassa 5 kuvataan. Nämä pyynnöt eivät koskaan sisällä hahmotietojasi, asetuksiasi tai muita henkilökohtaisia tietoja.
+Sovellus muodostaa yhteyden internetiin vain kahta tarkoitusta varten: ladatakseen valinnaisia yhteisön tekemiä lisäosia ja niiden luettelon sekä tarkistaakseen, onko itse sovelluksesta saatavilla uudempi versio, kuten kohdassa 5 kuvataan. Nämä pyynnöt eivät koskaan sisällä pelihahmosi tietoja, asetuksiasi tai mitään henkilötietoja.
 
 ## 3. Tietojen tallennus
 
@@ -27,6 +27,7 @@ Sovellus tukee valinnaisia, yhteisön luomia modeja. Jotta ne olisivat saatavill
 - **Modiluettelon päivitys (automaattinen):** kun Sovellus käynnistyy, se lataa julkisen modiluettelon virallisesta modirekisteristä, joka on isännöity GitHub Pagesissa (`stanislavsonder.github.io/fate-mods`). Tämä pitää Mod Storen listauksen ajan tasalla.
 - **Mod Storen selaaminen (toimintasi seurauksena):** modin sivun avaaminen Mod Storessa lataa kyseisen modin kuvauksen samasta rekisteristä.
 - **Modin asentaminen (toimintasi seurauksena):** modin asentaminen — Mod Storesta tai itse antamastasi URL-osoitteesta — lataa modin tiedostot (sen manifestin, koodipaketin ja käännökset) rekisteristä tai kyseisestä URL-osoitteesta.
+- **Sovelluspäivitykset (automaattiset, voidaan poistaa käytöstä):** kun sovellus käynnistyy, se lataa GitHubista pienen tiedoston, joka sisältää uusimman version numeron. Itse uusi versio ladataan vain suostumuksellasi.
 
 Nämä ovat tavallisia latauspyyntöjä. Ne eivät sisällä hahmotietoja, asetuksia tai Sovelluksen lisäämiä tunnisteita. Kuten minkä tahansa internetyhteyden kohdalla, isännöintipalveluntarjoaja (GitHub tai antamasi URL-osoitteen isäntä) voi teknisesti nähdä tavanomaisia yhteyden metatietoja, kuten IP-osoitteesi; tätä säätelee kyseisen palveluntarjoajan oma tietosuojakäytäntö, ei meidän.
 

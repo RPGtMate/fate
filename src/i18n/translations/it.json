@@ -212,6 +212,17 @@
 			},
 			"source-code": "Codice sorgente",
 			"title": "Informazioni sull'app",
+			"update": {
+				"auto": "Cerca aggiornamenti all’avvio",
+				"available": "È disponibile la versione {value}",
+				"check": "Cerca aggiornamenti",
+				"failed": "Impossibile installare l’aggiornamento",
+				"later": "Più tardi",
+				"loading": "Download: {value}%",
+				"none": "L’app è aggiornata",
+				"offline": "Impossibile accedere alla pagina degli aggiornamenti",
+				"title": "Aggiornamenti"
+			},
 			"version": "Versione"
 		},
 		"developer": {

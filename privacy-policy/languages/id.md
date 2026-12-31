@@ -1,6 +1,6 @@
 # Kebijakan Privasi
 
-**Tanggal Berlaku:** 7 September 2026
+**Tanggal Berlaku:** 31 Desember 2026
 
 ## 1. Pengantar
 
@@ -10,7 +10,7 @@ Selamat datang di "Assistant for Fate" ("Aplikasi"). Privasi Anda penting bagi k
 
 Aplikasi ini tidak mengumpulkan data pribadi pengguna. Kami tidak meminta, menyimpan, atau mentransfer informasi pribadi seperti nama, alamat email, atau detail kontak lainnya. Karakter dan pengaturan Anda tidak pernah meninggalkan perangkat Anda.
 
-Aplikasi ini terhubung ke internet untuk satu tujuan saja: mengunduh mod komunitas opsional beserta katalognya, sebagaimana dijelaskan di Bagian 5. Permintaan ini tidak pernah menyertakan data karakter, pengaturan, atau informasi pribadi Anda.
+Aplikasi terhubung ke internet hanya untuk dua tujuan: mengunduh mod opsional buatan komunitas beserta katalognya, dan memeriksa apakah tersedia versi yang lebih baru dari aplikasi itu sendiri, sebagaimana dijelaskan dalam Bagian 5. Permintaan ini tidak pernah menyertakan data karakter Anda, pengaturan Anda, atau informasi pribadi apa pun.
 
 ## 3. Penyimpanan Data
 
@@ -27,6 +27,7 @@ Aplikasi ini mendukung mod opsional buatan komunitas. Untuk menyediakannya, Apli
 - **Penyegaran katalog mod (otomatis):** saat Aplikasi dimulai, Aplikasi mengunduh katalog mod publik dari registri mod resmi, yang dihosting di GitHub Pages (`stanislavsonder.github.io/fate-mods`). Ini menjaga daftar di Mod Store tetap terkini.
 - **Menjelajahi Mod Store (atas tindakan Anda):** membuka halaman sebuah mod di Mod Store akan mengunduh deskripsi mod tersebut dari registri yang sama.
 - **Pemasangan mod (atas tindakan Anda):** memasang sebuah mod — dari Mod Store atau dari URL yang Anda berikan sendiri — akan mengunduh berkas mod tersebut (manifes, paket kode, dan terjemahannya) dari registri atau dari URL tersebut.
+- **Pembaruan aplikasi (otomatis, dapat dinonaktifkan):** saat aplikasi dijalankan, aplikasi mengunduh berkas kecil dari GitHub yang berisi nomor versi terbaru. Versi baru itu sendiri hanya diunduh jika Anda menyetujuinya.
 
 Ini adalah permintaan unduhan biasa. Permintaan ini tidak membawa data karakter, pengaturan, atau pengidentifikasi apa pun yang ditambahkan oleh Aplikasi. Seperti halnya koneksi internet lainnya, penyedia hosting (GitHub, atau host dari URL yang Anda berikan) secara teknis dapat melihat metadata koneksi standar seperti alamat IP Anda; hal ini diatur oleh kebijakan privasi penyedia tersebut sendiri, bukan oleh kami.
 

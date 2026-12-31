@@ -212,6 +212,17 @@
 			},
 			"source-code": "Quellcode",
 			"title": "Über die App",
+			"update": {
+				"auto": "Beim Start nach Updates suchen",
+				"available": "Version {value} ist verfügbar",
+				"check": "Nach Updates suchen",
+				"failed": "Das Update konnte nicht installiert werden",
+				"later": "Später",
+				"loading": "Download: {value} %",
+				"none": "Die App ist auf dem neuesten Stand",
+				"offline": "Die Update-Seite ist nicht erreichbar",
+				"title": "Updates"
+			},
 			"version": "Version"
 		},
 		"developer": {

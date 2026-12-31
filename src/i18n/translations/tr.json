@@ -212,6 +212,17 @@
 			},
 			"source-code": "Kaynak Kod",
 			"title": "Uygulama Hakkında",
+			"update": {
+				"auto": "Her açılışta güncellemeleri kontrol et",
+				"available": "{value} sürümü kullanıma hazır",
+				"check": "Güncellemeleri kontrol et",
+				"failed": "Güncelleme yüklenemedi",
+				"later": "Daha sonra",
+				"loading": "İndiriliyor: %{value}",
+				"none": "Uygulama güncel",
+				"offline": "Güncelleme sayfasına ulaşılamadı",
+				"title": "Güncellemeler"
+			},
 			"version": "Sürüm"
 		},
 		"developer": {

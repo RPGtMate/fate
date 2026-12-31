@@ -1,6 +1,6 @@
 # Gizlilik Politikası
 
-**Yürürlük Tarihi:** 7 Eylül 2026
+**Yürürlük Tarihi:** 31 Aralık 2026
 
 ## 1. Giriş
 
@@ -10,7 +10,7 @@
 
 Uygulama, kullanıcıların kişisel verilerini toplamaz. Ad, e-posta adresi veya iletişim bilgileri gibi kişisel bilgileri talep etmiyor, saklamıyor veya aktarmıyoruz. Karakterleriniz ve ayarlarınız cihazınızdan asla ayrılmaz.
 
-Uygulama, internete yalnızca tek bir amaç için bağlanır: Bölüm 5'te açıklandığı gibi, isteğe bağlı topluluk modlarını ve bunların kataloğunu indirmek için. Bu istekler karakter verilerinizi, ayarlarınızı veya herhangi bir kişisel bilgiyi asla içermez.
+Uygulama internete yalnızca iki amaçla bağlanır: topluluk tarafından oluşturulan isteğe bağlı modları ve bunların kataloğunu indirmek ve Bölüm 5’te açıklandığı gibi uygulamanın kendisinin daha yeni bir sürümünün olup olmadığını kontrol etmek. Bu istekler hiçbir zaman oyun karakterinize ait verileri, ayarlarınızı veya herhangi bir kişisel bilgiyi içermez.
 
 ## 3. Veri Depolama
 
@@ -27,6 +27,7 @@ Uygulama, isteğe bağlı, topluluk tarafından oluşturulan modları destekler.
 - **Mod kataloğu yenileme (otomatik):** Uygulama başlatıldığında, GitHub Pages üzerinde barındırılan resmi mod kayıt defterinden (`stanislavsonder.github.io/fate-mods`) genel mod kataloğunu indirir. Bu, Mod Store listesini güncel tutar.
 - **Mod Store'da gezinme (eyleminiz üzerine):** Mod Store'da bir modun sayfasını açmak, o modun açıklamasını aynı kayıt defterinden indirir.
 - **Mod kurulumu (eyleminiz üzerine):** bir modu — Mod Store'dan veya kendinizin sağladığı bir URL'den — yüklemek, modun dosyalarını (manifestosunu, kod paketini ve çevirilerini) kayıt defterinden veya o URL'den indirir.
+- **Uygulama güncellemeleri (otomatik, kapatılabilir):** uygulama başlatıldığında GitHub’dan en yeni sürümün numarasını içeren küçük bir dosya indirir. Yeni sürümün kendisi yalnızca onay vermeniz durumunda indirilir.
 
 Bunlar sıradan indirme istekleridir. Karakter verisi, ayar veya Uygulama tarafından eklenen herhangi bir tanımlayıcı içermezler. Herhangi bir internet bağlantısında olduğu gibi, barındırma sağlayıcısı (GitHub veya sağladığınız bir URL'nin barındırıcısı) teknik olarak IP adresiniz gibi standart bağlantı meta verilerini görebilir; bu, bizim değil, ilgili sağlayıcının kendi gizlilik politikasına tabidir.
 

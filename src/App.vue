@@ -3,6 +3,7 @@ import { IonApp, IonRouterOutlet } from '@ionic/vue'
 import useTheme from '@/composables/useTheme'
 import useLanguage from '@/composables/useLanguage'
 import useFileHandler from '@/composables/useFileHandler'
+import useAppUpdate from '@/composables/useAppUpdate'
 import { onMounted } from 'vue'
 import { supportsTailwind4, supportsCssLayer } from '@/utils/helpers/browserFeatureCheck'
 import { showWarningToast } from '@/utils/helpers/toast'
@@ -13,12 +14,15 @@ import ErrorBoundary from '@/components/ui/ErrorBoundary.vue'
 useTheme()
 useLanguage()
 
+const { lookForUpdate } = useAppUpdate()
 const { handleIncomingUrl, handleIncomingFile } = useFileHandler()
 
 onMounted(async () => {
 	if (!supportsTailwind4() || !supportsCssLayer()) {
 		showWarningToast('errors.outdatedBrowser')
 	}
+
+	lookForUpdate()
 
 	if (!isWeb) {
 		const launchUrl = await CapApp.getLaunchUrl()
