@@ -1,0 +1,12 @@
+{
+ "tag_name": "v2.0.1-table.19",
+ "body": "The app now looks for a newer version of itself at each start and asks before it loads one. The switch and the button \"Check for updates\" are in Settings, About the app. The file is compared with the checksum of the release, and Android accepts it only with the same signature.",
+ "assets": [
+  {
+   "name": "fate-table-2.0.1-table.19.apk",
+   "size": 29439467,
+   "digest": "sha256:276e5149f37dea96b21eb251b0faafeb2beb611b6ffb367e5b7d63120e343dcd",
+   "browser_download_url": "https://raw.githubusercontent.com/RPGtMate/fate/apk/fate-table-2.0.1-table.19.apk"
+  }
+ ]
+}
